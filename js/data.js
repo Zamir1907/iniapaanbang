@@ -8,7 +8,7 @@ IAB.kanal = {
   handle: '@mzacky19',
   foto: 'assets/img/profil.jpg',
   pengikut: '238 jt',
-  bio: 'Konten receh, digarap serius.'
+  bio: '#freepalestine 🇵🇸'
 };
 
 IAB.konten = [

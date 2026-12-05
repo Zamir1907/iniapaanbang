@@ -42,6 +42,9 @@ Alamat tujuan kedua tautan tidak ditampilkan di halaman dan disimpan tersandi di
 
 ## Mengubah isi
 
+Panduan lengkap langkah demi langkah ada di **`PANDUAN.md`**. Ringkasnya:
+
+
 Semua isi ada di **`js/data.js`**:
 
 - `IAB.kanal`: nama, handle, foto, jumlah pengikut, bio.

@@ -34,9 +34,17 @@ window.IAB = window.IAB || {};
   }
   IAB.el = el;
 
+  // buka tautan di tab baru TANPA mengubah tab ini.
+  // (versi lama memakai window.open(..., 'noopener') yang selalu mengembalikan null,
+  //  sehingga tab ini ikut pindah ke tautan dan hasilnya jadi dobel.)
   function bukaTujuan(k) {
-    var w = window.open(IAB.tujuan(k), '_blank', 'noopener');
-    if (!w) location.href = IAB.tujuan(k);
+    var a = document.createElement('a');
+    a.href = IAB.tujuan(k);
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   }
 
   /* ---------- layar ---------- */
