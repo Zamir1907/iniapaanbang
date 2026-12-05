@@ -1,0 +1,55 @@
+/* gerbang umur + intro + transisi kotak oranye */
+.gerbang, .intro {
+  position: fixed; inset: 0;
+  background: #000;
+}
+.gerbang {
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  transition: opacity .35s ease;
+}
+.gerbang.pergi { opacity: 0; pointer-events: none; }
+.gerbang-isi { text-align: center; max-width: 520px; }
+.gerbang .logo { display: flex; width: fit-content; margin: 0 auto 26px; }
+.gerbang-lencana {
+  display: grid; place-items: center;
+  margin-left: auto; margin-right: auto;
+  width: 58px; height: 58px;
+  margin-bottom: 18px;
+  border: 2.5px solid var(--oranye);
+  border-radius: 50%;
+  color: var(--oranye);
+  font-weight: 800; font-size: 18px; letter-spacing: -.3px;
+}
+.gerbang-judul { font-size: clamp(21px, 5vw, 28px); font-weight: 800; letter-spacing: -.5px; line-height: 1.2; }
+.gerbang-teks { margin-top: 12px; color: var(--teks-2); font-size: 15px; line-height: 1.6; }
+.gerbang-teks b { color: var(--teks); font-weight: 700; }
+.gerbang-tombol { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
+.gerbang-tombol .tombol { min-width: 150px; }
+.gerbang-kecil { margin-top: 22px; font-size: 12.5px; line-height: 1.5; color: var(--teks-3); }
+@keyframes muncul { from { opacity: 0; transform: translateY(4px); } }
+
+.intro {
+  z-index: 190;
+  display: none;
+}
+.intro.jalan { display: block; }
+.intro video {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+.intro-kotak {
+  position: absolute;
+  background: var(--oranye);
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: left .55s var(--halus), top .55s var(--halus), width .55s var(--halus), height .55s var(--halus), border-radius .55s var(--halus), opacity .1s;
+}
+.intro.tutup .intro-kotak { transition: opacity .45s ease .05s; }
+.intro.selesai { opacity: 0; transition: opacity .45s ease; }
+/* situs disembunyikan sampai intro selesai */
+.di-gerbang .situs { visibility: hidden; }
