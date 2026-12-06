@@ -169,7 +169,7 @@ komentar: [
   viewsSingkat: '15 jt',
   waktu: '5 jam yang lalu',
   suka: '1,1 jt',
-  src: 'assets/video/ensiklopedia-karakter-jomok-sungut-lele.mp4',
+  src: 'assets/video/ensiklopedia-jomok-sungut-lele.mp4',
 
   deskripsi: [
     'Mengenal berbagai karakter yang pernah meramaikan tren Jomok Sungut Lele. Mulai dari tokoh-tokoh populer, karakter dengan julukan nyentrik, sampai sosok yang namanya mungkin sudah tidak asing lagi di kalangan penikmat meme internet.',
