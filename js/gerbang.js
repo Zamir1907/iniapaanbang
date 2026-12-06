@@ -1,6 +1,6 @@
-/* gerbang.js — konfirmasi usia 18+, putar intro (dengan suara), lalu transisi kotak oranye ke beranda.
+/* gerbang.js — konfirmasi umur 13+, putar intro (dengan suara), lalu transisi kotak oranye ke beranda.
    browser tidak mengizinkan video bersuara berjalan sendiri sebelum ada sentuhan/klik,
-   jadi tombol "Saya 18+, Masuk" sekaligus jadi pemicu intro. */
+   jadi tombol "Udah, masuk" sekaligus jadi pemicu intro. */
 (function (IAB) {
   'use strict';
 
@@ -50,10 +50,15 @@
   }
 
   btnUdah.addEventListener('click', mulai);
+  // "Belum": tetap di halaman ini, cuma kasih tahu dengan sopan
   btnBelum.addEventListener('click', function () {
-    // pola yang sama dengan situs 18+ pada umumnya: keluar ke halaman lain
-    if (history.length > 1) history.back();
-    setTimeout(function () { location.href = 'https://www.google.com'; }, 150);
+    var teks = document.getElementById('gerbangTeks');
+    teks.textContent = 'Oke, balik lagi nanti ya.';
+    teks.classList.remove('ganti');
+    void teks.offsetWidth;
+    teks.classList.add('ganti');
+    btnBelum.hidden = true;
+    btnUdah.textContent = 'Eh, udah kok';
   });
 
   function rectKotak() {

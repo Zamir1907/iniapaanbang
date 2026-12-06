@@ -6,8 +6,8 @@ Bisa dibuka langsung dari `index.html`, tapi untuk hasil terbaik unggah ke hosti
 
 ## Alur
 
-1. **Konfirmasi usia 18+**: pengunjung memilih **Saya 18+, Masuk** atau **Keluar**. Tombol Keluar mengarahkan ke Google.
-2. **Intro**: `assets/video/intro.mp4` langsung diputar dengan suara. Klik "Masuk" tadi yang membuat browser mengizinkan suara. Tidak ada tombol lewati.
+1. **Konfirmasi umur 13+**: pengunjung memilih **Udah, masuk** atau **Belum**. Kalau pilih Belum, muncul tulisan "Oke, balik lagi nanti ya." dan tetap di halaman itu.
+2. **Intro**: `assets/video/intro.mp4` langsung diputar dengan suara. Klik "Udah, masuk" tadi yang membuat browser mengizinkan suara. Tidak ada tombol lewati.
 3. **Transisi**: kotak oranye "bang" di akhir intro membesar menutupi layar, lalu beranda muncul.
 4. **Beranda**: profil kanal (foto, centang oranye, jumlah pengikut, tombol Ikuti), filter Semua / Video / Musik / Tautan, dan pencarian.
 5. **Halaman tonton**: pemutar, Suka, Bagikan, deskripsi (Selengkapnya/Sembunyikan), komentar, dan daftar Berikutnya.

@@ -26,6 +26,7 @@
 .gerbang-judul { font-size: clamp(21px, 5vw, 28px); font-weight: 800; letter-spacing: -.5px; line-height: 1.2; }
 .gerbang-teks { margin-top: 12px; color: var(--teks-2); font-size: 15px; line-height: 1.6; }
 .gerbang-teks b { color: var(--teks); font-weight: 700; }
+.gerbang-teks.ganti { animation: muncul .35s var(--halus); }
 .gerbang-tombol { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
 .gerbang-tombol .tombol { min-width: 150px; }
 .gerbang-kecil { margin-top: 22px; font-size: 12.5px; line-height: 1.5; color: var(--teks-3); }
