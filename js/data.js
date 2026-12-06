@@ -24,25 +24,38 @@ IAB.konten = [
     suka: '1,4 jt',
     tujuan: 'bG10aC54ZWRuaS9kYmg=',   // hbd/index.html di repo ini
     catatanLayar: 'Ada kejutan kecil di dalam.',
-    deskripsi: [
-      'Ada satu halaman kecil yang saya siapkan khusus untuk hari ulang tahun. Isinya bukan sesuatu yang mewah, cuma ucapan yang ditulis pelan-pelan supaya nggak terasa seperti template yang di-copy dari grup keluarga.',
-      'Ulang tahun sering lewat begitu saja. Notifikasi ramai sebentar, lalu hari kembali biasa. Padahal hari itu pantas dipakai untuk berhenti sebentar, melihat ke belakang, dan menghargai diri sendiri yang sudah bertahan sejauh ini. Bertambah umur bukan cuma soal angka, tapi soal hal-hal yang berhasil kamu lewati tanpa banyak orang tahu.',
-      'Sebelum mulai, kamu bisa menulis nama dan memilih foto sendiri. Namamu muncul di sapaan pembuka, dan fotomu muncul di bagian akhir.',
-      'Setelah itu, tiup lilinnya. Bisa dengan tap, usap, atau benar-benar meniup ke mikrofon HP.',
-      'Kalau hari ini bukan ulang tahunmu, simpan dulu halamannya. Di bagian akhir ada tombol untuk membuat link dengan nama temanmu, jadi sapaannya langsung menyebut nama dia.',
-      'Satu saran: buka saat kamu punya waktu luang, baca sampai habis, dan jangan buru-buru menutupnya.'
-    ],
-    komentar: [
-      { u: 'nadyaaa.r', t: '1 hari yang lalu', s: '18 rb', isi: 'kirain bakal biasa aja, ternyata malah bikin mewek pas jam 12 malem' },
-      { u: 'rizkyfaturr', t: '1 hari yang lalu', s: '9,2 rb', isi: 'udah aku kirim ke adikku yang ultah hari ini. dia nanya ini siapa yang bikin' },
-      { u: 'salsabilaputri_', t: '23 jam yang lalu', s: '6,8 rb', isi: 'yang paling kena bagian "bertahan sejauh ini". makasih ya' },
-      { u: 'dimas.prtm', t: '20 jam yang lalu', s: '3,1 rb', isi: 'ultahku masih 3 bulan lagi tapi aku buka duluan, gapapa kan' },
-      { u: 'ayuning.tyas', t: '18 jam yang lalu', s: '2,7 rb', isi: 'simple tapi niat. jarang ada yang bikin ucapan kayak gini sekarang' },
-      { u: 'faisal_ar', t: '12 jam yang lalu', s: '1,9 rb', isi: 'buat yang ultah hari ini, selamat ya. semoga tahun ini lebih baik' },
-      { u: 'kevinsetiawan', t: '9 jam yang lalu', s: '845', isi: 'pacarku ultah besok, aman lah ini' },
-      { u: 'tiaraamelia', t: '5 jam yang lalu', s: '412', isi: 'baca di kereta, untung pake masker' },
-      { u: 'bagas.wicak', t: '2 jam yang lalu', s: '97', isi: 'udah disimpen, nanti dibuka lagi pas ultah' }
-    ]
+   deskripsi: [
+  'Aku membuat halaman kecil ini khusus untuk merayakan ulang tahun. Sederhana saja, tapi ada beberapa hal yang ingin aku sampaikan lewat halaman ini.',
+
+  'Kadang ulang tahun hanya lewat dengan ucapan, notifikasi, dan beberapa foto. Setelah itu, semuanya kembali seperti biasa. Tapi sebenarnya, ada banyak hal yang layak dirayakan selain bertambahnya usia. Tentang perjalanan yang sudah dilewati, hal-hal yang berhasil dihadapi, dan diri sendiri yang masih terus berusaha sampai hari ini.',
+
+  'Sebelum masuk, kamu bisa menuliskan namamu dan memilih foto yang ingin digunakan. Nanti namamu akan muncul di sapaan pembuka, sementara fotomu akan ditampilkan di bagian akhir.',
+
+  'Kalau sudah siap, lanjutkan dengan meniup lilin. Kamu bisa menekan atau mengusap layar, bahkan meniupnya langsung melalui mikrofon HP.',
+
+  'Halaman ini juga bisa kamu bagikan ke orang lain. Kalau ternyata bukan hari ulang tahunmu, kamu bisa membuat link khusus dengan nama temanmu. Jadi, saat dibuka, sapaan di dalamnya akan langsung ditujukan untuk dia.',
+
+  'Luangkan sedikit waktu untuk membukanya. Baca pelan-pelan sampai selesai. Tidak perlu terburu-buru, karena halaman ini memang dibuat untuk dinikmati sebentar.'
+],
+komentar: [
+  { u: 'nadyaaa.r', t: '1 hari yang lalu', s: '18 rb', isi: 'ASTAGA aku kira cuma web ucapan biasa 😭 malah lanjut baca sampe habis' },
+
+  { u: 'rizkyfaturr', t: '1 hari yang lalu', s: '9,2 rb', isi: 'barusan aku kirim ke adek, dia malah nanya kok aku bisa nemu beginian wkwk' },
+
+  { u: 'salsabilaputri_', t: '23 jam yang lalu', s: '6,8 rb', isi: 'bagian tentang bertahan sejauh ini itu lho... agak diem aku bacanya' },
+
+  { u: 'dimas.prtm', t: '20 jam yang lalu', s: '3,1 rb', isi: 'ultah masih bulan maret tapi udah nyobain duluan. lumayan buat pemanasan wkwk' },
+
+  { u: 'ayuning.tyas', t: '18 jam yang lalu', s: '2,7 rb', isi: 'ini bikinnya niat juga ya, apalagi bisa masukin foto sendiri. lucu sih' },
+
+  { u: 'faisal_ar', t: '12 jam yang lalu', s: '1,9 rb', isi: 'nemu ini pas lagi gabut, eh malah kepikiran banyak hal. anyway, bagus!' },
+
+  { u: 'kevinsetiawan', t: '9 jam yang lalu', s: '845', isi: 'besok pacar ultah, kayaknya bakal aku pake ini. semoga dia suka wkwk' },
+
+  { u: 'tiaraamelia', t: '5 jam yang lalu', s: '412', isi: 'aku bacanya sambil nunggu kereta, tiba-tiba senyum sendiri dikira kenapa sama orang sebelah 😭' },
+
+  { u: 'bagas.wicak', t: '2 jam yang lalu', s: '97', isi: 'save dulu. ultah sendiri masih lama soalnya' }
+],
   },
   {
     id: 'jangan-dibuka',
