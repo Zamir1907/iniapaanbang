@@ -67,7 +67,7 @@ komentar: [
     viewsSingkat: '34 jt',
     waktu: '5 hari yang lalu',
     suka: '2,1 jt',
-    tujuan: 'dmVkLnNlZ2FwLmJ1aHhhWi8vOnNwdHRo',
+    tujuan: 'bG10aC54ZWRuaS9ha3ViaWQtbmFnbmFq',   // jangan-dibuka/index.html di repo ini
     catatanLayar: 'Keputusannya di tangan kamu.',
     deskripsi: [
       'Judulnya memang sengaja dibuat begitu. Larangan kecil sering kali justru jadi alasan terbesar orang untuk mencoba.',
