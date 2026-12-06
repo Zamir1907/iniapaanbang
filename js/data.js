@@ -15,7 +15,7 @@ IAB.konten = [
   {
     id: 'ulang-tahun',
     jenis: 'tautan',
-    judul: 'Buat kamu yang hari ini ulang tahun',
+    judul: 'Something I Made for You.',
     thumb: 'assets/img/thumb-kado.svg',
     durasi: 'Tautan',
     views: '21.408.553',
@@ -25,7 +25,7 @@ IAB.konten = [
     tujuan: 'bG10aC54ZWRuaS9kYmg=',   // hbd/index.html di repo ini
     catatanLayar: 'Ada kejutan kecil di dalam.',
    deskripsi: [
-  'Aku membuat halaman kecil ini khusus untuk merayakan ulang tahun. Sederhana saja, tapi ada beberapa hal yang ingin aku sampaikan lewat halaman ini.',
+  'Ada sesuatu kecil yang ingin aku bagikan lewat halaman ini. Nggak ada yang terlalu istimewa, tapi aku harap kamu bisa menikmati setiap bagiannya.',
 
   'Kadang ulang tahun hanya lewat dengan ucapan, notifikasi, dan beberapa foto. Setelah itu, semuanya kembali seperti biasa. Tapi sebenarnya, ada banyak hal yang layak dirayakan selain bertambahnya usia. Tentang perjalanan yang sudah dilewati, hal-hal yang berhasil dihadapi, dan diri sendiri yang masih terus berusaha sampai hari ini.',
 
@@ -75,22 +75,41 @@ komentar: [
       'Isinya macam-macam, dan lebih seru kalau kamu temukan sendiri tanpa bocoran. Jadi kolom komentar juga diusahakan bebas spoiler.',
       'Saran: buka saat sedang santai, bukan di sela-sela kerjaan.'
     ],
-    komentar: [
-      { u: 'andre.saputra', t: '4 hari yang lalu', s: '41 rb', isi: 'judulnya jangan dibuka, yang buka 34 juta orang. kita semua sama' },
-      { u: 'putri.anggr', t: '4 hari yang lalu', s: '22 rb', isi: 'baru tau ternyata ada istilahnya, reaktansi. pantes aku gitu terus' },
-      { u: 'yogaprsty', t: '3 hari yang lalu', s: '15 rb', isi: 'udah dibuka 3x masih nemu yang baru' },
-      { u: 'cindyclaudia_', t: '3 hari yang lalu', s: '8,7 rb', isi: 'please yang udah buka jangan spoiler' },
-      { u: 'rafli.hidayat', t: '2 hari yang lalu', s: '5,5 rb', isi: 'kebuka pas jam kantor, untung atasan lagi meeting' },
-      { u: 'nurul_aini', t: '2 hari yang lalu', s: '3,2 rb', isi: 'deskripsinya malah lebih bermanfaat dari kuliah 2 sks' },
-      { u: 'hendra.kusuma', t: '1 hari yang lalu', s: '1,1 rb', isi: 'aman kok buat yang ragu. buka aja' },
-      { u: 'meilinda.s', t: '14 jam yang lalu', s: '612', isi: 'nyesel? nggak. bingung? iya' },
-      { u: 'arya_wd', t: '3 jam yang lalu', s: '88', isi: 'jadi inget pas kecil dilarang pegang kompor malah penasaran' }
-    ]
+
+komentar: [
+  { u: 'andre.saputra', t: '4 hari yang lalu', s: '41 rb', isi: 'judulnya jangan dibuka, tapi yang buka udah 34 juta orang 😭' },
+
+  { u: 'putri.anggr', t: '4 hari yang lalu', s: '22 rb', isi: 'awalnya iseng doang, kok malah senyum sendiri pas selesai wkwk' },
+
+  { u: 'yogaprsty', t: '3 hari yang lalu', s: '15 rb', isi: 'gue kira bakal prank, ternyata malah beda dari ekspektasi' },
+
+  { u: 'cindyclaudia_', t: '3 hari yang lalu', s: '8,7 rb', isi: 'PLEASE yang udah buka jangan ceritain endingnya 😭' },
+
+  { u: 'rafli.hidayat', t: '2 hari yang lalu', s: '5,5 rb', isi: 'buka pas jam kerja, sekarang malah bengong depan laptop' },
+
+  { u: 'nurul_aini', t: '2 hari yang lalu', s: '3,2 rb', isi: 'ini siapa yang bikin sih wkwk idenya random tapi lucu' },
+
+  { u: 'hendra.kusuma', t: '1 hari yang lalu', s: '1,1 rb', isi: 'buat yang masih mikir mau buka apa nggak, yaudah buka aja 😭' },
+
+  { u: 'meilinda.s', t: '14 jam yang lalu', s: '612', isi: 'niat awal cuma lihat-lihat, endingnya malah salting sendiri. aneh' },
+
+  { u: 'arya_wd', t: '9 jam yang lalu', s: '389', isi: 'gue buka karena dilarang, sekarang malah pengen buka lagi' },
+
+  { u: 'dindaputrii', t: '7 jam yang lalu', s: '276', isi: 'kalau dikirimin beginian sama seseorang, harus nanggepin gimana ya WKWK' },
+
+  { u: 'fajar.ramadhan', t: '5 jam yang lalu', s: '194', isi: 'brooo ternyata bukan kardus beneran 😭' },
+
+  { u: 'siskaamelia_', t: '3 jam yang lalu', s: '123', isi: 'bagian terakhirnya lucu banget, nggak nyangka ada itu' },
+
+  { u: 'rendyap_', t: '2 jam yang lalu', s: '86', isi: 'yang bikin pasti pernah salting juga waktu nyusun ini wkwk' },
+
+  { u: 'nabilaazhr', t: '48 menit yang lalu', s: '31', isi: 'izin simpan linknya, siapa tau suatu hari bisa dipake buat seseorang 🤭' }
+],
   },
   {
     id: 'teman-begadang',
     jenis: 'audio',
-    judul: 'Teman Begadang (Audio)',
+    judul: 'Teman Begadang',
     thumb: 'assets/img/thumb-musik.svg',
     durasi: '',
     views: '12.774.106',
@@ -99,24 +118,46 @@ komentar: [
     suka: '860 rb',
     src: 'https://cdn.aceimg.com/nz1kuIMoe.mp3',
     srcLokal: 'assets/audio/teman-begadang.mp3',
-    deskripsi: [
-      'Audio pendek untuk menemani jam-jam larut: mengerjakan tugas, membaca, menyelesaikan editan, atau sekadar menenangkan pikiran sebelum tidur.',
-      'Supaya pengalaman mendengarnya lebih nyaman:',
-      '• Gunakan earphone atau headphone, karena detail nada rendahnya lebih terasa.',
-      '• Atur volume di kisaran sedang. Banyak audiolog menyarankan aturan 60/60: volume paling tinggi 60%, paling lama 60 menit, lalu istirahatkan telinga sebentar.',
-      '• Visual spektrum di layar bergerak mengikuti lagu, jadi bisa dibiarkan menyala sebagai latar.',
-      'Audio diputar langsung dari server, jadi waktu mulainya bisa sedikit berbeda tergantung koneksi internet kamu.'
-    ],
-    komentar: [
-      { u: 'gilang.ramadh', t: '6 hari yang lalu', s: '12 rb', isi: 'ini yang diputer tiap malem pas ngerjain skripsi. sekarang udah lulus' },
-      { u: 'shintaa.dw', t: '6 hari yang lalu', s: '7,4 rb', isi: 'spektrumnya enak diliatin, kayak ikut napas' },
-      { u: 'irfan_maulana', t: '5 hari yang lalu', s: '4,9 rb', isi: 'judul lagunya apa ya, cari di mana mana ga ketemu' },
-      { u: 'fransiska.lia', t: '4 hari yang lalu', s: '2,2 rb', isi: 'dengerin pas hujan, pas banget' },
-      { u: 'reza.akbar', t: '3 hari yang lalu', s: '1,6 rb', isi: 'baru tau soal aturan 60/60. selama ini volume full terus' },
-      { u: 'oktaviani_', t: '2 hari yang lalu', s: '930', isi: 'repeat dari jam 11 sampe sekarang jam 2' },
-      { u: 'wahyu.nugroho', t: '1 hari yang lalu', s: '415', isi: 'cocok buat yang shift malem' },
-      { u: 'laras.ati', t: '7 jam yang lalu', s: '63', isi: 'tenang banget, makasih udah upload' }
-    ]
+deskripsi: [
+  'Buat yang suka bilang mau tidur jam 10, tapi tahu-tahu udah jam 2 pagi. Mungkin audio ini bisa jadi teman selama kamu masih sibuk dengan urusanmu.',
+
+  'Nggak harus sambil ngerjain sesuatu. Mau rebahan, baca buku, edit video, atau cuma bengong menatap langit-langit kamar juga boleh.',
+
+  'Pakai earphone kalau mau dengar lebih jelas, tapi jangan sampai volumenya bikin telinga protes. Kasihan, dia juga ikut begadang.',
+
+  'Kalau lagunya terasa cocok, silakan putar ulang sesuka hati. Nggak ada yang bakal marah kalau tombol repeat kamu pencet berkali-kali.',
+
+  'Selamat menikmati. Semoga kerjaannya selesai, pikirannya agak tenang, dan jam tidurnya nggak makin berantakan.'
+],
+
+komentar: [
+  { u: 'gilang.ramadh', t: '6 hari yang lalu', s: '12 rb', isi: 'ini yang diputer tiap malem pas ngerjain skripsi. sekarang udah lulus' },
+
+  { u: 'shintaa.dw', t: '6 hari yang lalu', s: '7,4 rb', isi: 'niatnya dengerin 5 menit sebelum tidur, malah keterusan 😭' },
+
+  { u: 'irfan_maulana', t: '5 hari yang lalu', s: '4,9 rb', isi: 'kok enak ya?? padahal awalnya cuma iseng ngeklik' },
+
+  { u: 'fransiska.lia', t: '4 hari yang lalu', s: '2,2 rb', isi: 'dengerin ini pas hujan sambil rebahan. paket lengkap sih' },
+
+  { u: 'reza.akbar', t: '3 hari yang lalu', s: '1,6 rb', isi: 'volume 20%, lampu mati, tugas belum selesai. hidup mahasiswa memang begini' },
+
+  { u: 'oktaviani_', t: '2 hari yang lalu', s: '930', isi: 'repeat dari jam 11, sekarang udah jam 2. ada yang mau negur saya?' },
+
+  { u: 'wahyu.nugroho', t: '1 hari yang lalu', s: '415', isi: 'temen shift malam wajib coba ini' },
+
+  { u: 'laras.ati', t: '18 jam yang lalu', s: '263', isi: 'suka banget sama suasananya, cocok buat nemenin beresin kamar malem-malem' },
+
+  { u: 'dava.ptra', t: '12 jam yang lalu', s: '184', isi: 'gue doang apa audionya bikin pengen tidur tapi sayang kalau dimatiin?' },
+
+  { u: 'nindyaaulia', t: '8 jam yang lalu', s: '126', isi: 'masukin playlist dulu, besok balik lagi kalau masih inget wkwk' },
+
+  { u: 'aliframdn', t: '5 jam yang lalu', s: '89', isi: 'lagunya sederhana tapi kok betah dengerinnya lama ya' },
+
+  { u: 'caca.melati', t: '2 jam yang lalu', s: '42', isi: 'yang upload tau aja kebutuhan kaum susah tidur 😭' },
+
+  { u: 'fauzan_19', t: '47 menit yang lalu', s: '17', isi: 'baru mampir udah repeat 4 kali, fix masuk playlist'
+  }
+]
   },
   {
     id: 'sean-opry-snapping-fingers',
