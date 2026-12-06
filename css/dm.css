@@ -273,26 +273,30 @@ a { color: inherit; text-decoration: none; }
   position: absolute; left: 0; bottom: 0;
   width: 100%;
   pointer-events: none;
-  overflow: visible;
 }
-.rumput-belakang { height: 30vh; z-index: 1; filter: blur(.6px) brightness(.62); }
-.rumput-depan { height: 19vh; z-index: 3; }
-.rumput .tumbuh {
-  transform-box: fill-box;
+.rumput svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; overflow: visible; }
+.rumput-belakang { height: 22vh; z-index: 1; opacity: 0; transition: opacity 1.4s ease 1s; }
+.taman.muncul .rumput-belakang { opacity: 1; }
+.rumput-depan { height: 15vh; z-index: 3; }
+
+/* rumput depan dibagi beberapa gerombol; yang bergerak gerombolnya (ringan, dikerjakan GPU) */
+.rumpun {
+  position: absolute; bottom: 0; height: 100%;
   transform-origin: 50% 100%;
-  animation: rumputTumbuh 1.6s cubic-bezier(.2,.8,.3,1) both;
+  animation: rumpunTumbuh 1.4s cubic-bezier(.2,.8,.3,1) both;
   animation-delay: var(--t, 0s);
 }
-.rumput .goyang {
-  transform-box: fill-box;
+.rumpun-goyang {
+  position: absolute; inset: 0;
   transform-origin: 50% 100%;
-  animation: rumputGoyang var(--d, 4s) ease-in-out infinite alternate;
+  animation: rumpunAngin var(--d, 4s) ease-in-out infinite alternate;
   animation-delay: var(--g, 0s);
+  will-change: transform;
 }
-@keyframes rumputTumbuh { from { transform: scaleY(0); } }
-@keyframes rumputGoyang {
-  from { transform: rotate(calc(var(--a, 3deg) * -1)) skewX(calc(var(--a, 3deg) * -.6)); }
-  to   { transform: rotate(var(--a, 3deg)) skewX(calc(var(--a, 3deg) * .6)); }
+@keyframes rumpunTumbuh { from { transform: scaleY(0); } }
+@keyframes rumpunAngin {
+  from { transform: skewX(calc(var(--a, 3deg) * -1)); }
+  to   { transform: skewX(var(--a, 3deg)); }
 }
 
 /* layar tegak (HP): bunga dibesarkan, karena ukurannya ikut lebar layar */
@@ -304,5 +308,5 @@ a { color: inherit; text-decoration: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pesan, .notif, .lembar, .balasan { animation: none; }
-  .rumput .tumbuh, .rumput .goyang { animation: none; }
+  .rumpun, .rumpun-goyang { animation: none; }
 }

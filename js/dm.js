@@ -235,64 +235,78 @@
 
   /* ================= 4. TAMAN BUNGA ================= */
 
-  // gambar rumput: tiap helai melengkung & meruncing, panjang dan arah berbeda,
-  // tumbuh bergiliran lalu bergoyang dengan irama masing-masing
-  function buatRumput(svg, kepadatan, tinggiMin, tinggiMaks, gelap, tundaAwal) {
-    var NS = 'http://www.w3.org/2000/svg';
-    var id = svg.id + 'Warna';
-    // lebar gambar menyesuaikan bentuk layar, jadi tinggi rumput selalu ikut tinggi layar
-    var r = svg.getBoundingClientRect();
-    var W = Math.max(200, Math.round(200 * r.width / Math.max(1, r.height)));
-    var c = W / 2;
-    svg.setAttribute('viewBox', '0 0 ' + W + ' 200');
-    var jumlah = Math.round(kepadatan * W / 400);
-    svg.innerHTML =
-      '<defs><linearGradient id="' + id + '" x1="0" y1="1" x2="0" y2="0">' +
-        '<stop offset="0" stop-color="' + (gelap ? '#0d2a18' : '#14401f') + '"/>' +
-        '<stop offset=".55" stop-color="' + (gelap ? '#1f5a34' : '#2e8b57') + '"/>' +
-        '<stop offset="1" stop-color="' + (gelap ? '#4f8a3a' : '#9ccc65') + '"/>' +
-      '</linearGradient></defs>';
-    for (var i = 0; i < jumlah; i++) {
-      var x = (i + Math.random() * .9) / jumlah * W;
-      var tengah = 1 - Math.min(1, Math.abs(x - c) / Math.max(200, c));
-      var h = tinggiMin + (tinggiMaks - tinggiMin) * (Math.random() * .65 + tengah * .35);
-      var w = 3 + Math.random() * 4.5;
-      var condong = (Math.random() - .5) * 2 * (16 + h * .22) + (x < c ? -5 : 5);
-      var tx = x + condong, ty = 200 - h;
-      var d = 'M' + (x - w / 2).toFixed(1) + ',201' +
-        ' Q' + (x - w / 2 + condong * .15).toFixed(1) + ',' + (200 - h * .55).toFixed(1) + ' ' + tx.toFixed(1) + ',' + ty.toFixed(1) +
-        ' Q' + (x + w / 2 + condong * .3).toFixed(1) + ',' + (200 - h * .5).toFixed(1) + ' ' + (x + w / 2).toFixed(1) + ',201 Z';
-      var gTumbuh = document.createElementNS(NS, 'g');
-      gTumbuh.setAttribute('class', 'tumbuh');
-      gTumbuh.style.setProperty('--t', (tundaAwal + Math.random() * 1.8).toFixed(2) + 's');
-      var gGoyang = document.createElementNS(NS, 'g');
-      gGoyang.setAttribute('class', 'goyang');
-      gGoyang.style.setProperty('--d', (2.8 + Math.random() * 2.6).toFixed(2) + 's');
-      gGoyang.style.setProperty('--g', (-Math.random() * 4).toFixed(2) + 's');
-      gGoyang.style.setProperty('--a', (1.5 + Math.random() * 3.5).toFixed(1) + 'deg');
-      var path = document.createElementNS(NS, 'path');
-      path.setAttribute('d', d);
-      path.setAttribute('fill', 'url(#' + id + ')');
-      gGoyang.appendChild(path);
-      gTumbuh.appendChild(gGoyang);
-      svg.appendChild(gTumbuh);
-    }
+  // rumput: helai melengkung & meruncing.
+  // dibuat ringan untuk HP: rumput belakang diam, rumput depan dikelompokkan jadi beberapa
+  // gerombol yang bergoyang (satu animasi per gerombol, bukan per helai)
+  var NS = 'http://www.w3.org/2000/svg';
+
+  function helai(x, h, condong, w) {
+    var tx = x + condong, ty = 200 - h;
+    return 'M' + (x - w / 2).toFixed(1) + ',201' +
+      ' Q' + (x - w / 2 + condong * .15).toFixed(1) + ',' + (200 - h * .55).toFixed(1) + ' ' + tx.toFixed(1) + ',' + ty.toFixed(1) +
+      ' Q' + (x + w / 2 + condong * .3).toFixed(1) + ',' + (200 - h * .5).toFixed(1) + ' ' + (x + w / 2).toFixed(1) + ',201 Z';
   }
 
-  function gambarSemuaRumput(tunda) {
-    buatRumput($('rumputBelakang'), 70, 60, 175, true, tunda ? 0.6 : 0);
-    buatRumput($('rumputDepan'), 85, 28, 95, false, tunda ? 1.2 : 0);
+  function svgRumput(lebar, warna, isiPath) {
+    var id = 'g' + Math.random().toString(36).slice(2, 8);
+    return '<svg viewBox="0 0 ' + lebar.toFixed(0) + ' 200" preserveAspectRatio="none">' +
+      '<defs><linearGradient id="' + id + '" x1="0" y1="1" x2="0" y2="0">' +
+      '<stop offset="0" stop-color="' + warna[0] + '"/><stop offset=".55" stop-color="' + warna[1] + '"/><stop offset="1" stop-color="' + warna[2] + '"/>' +
+      '</linearGradient></defs><path fill="url(#' + id + ')" d="' + isiPath + '"/></svg>';
+  }
+
+  function gambarSemuaRumput() {
+    var bel = $('rumputBelakang'), dep = $('rumputDepan');
+
+    // --- belakang: satu gambar diam, helai jarang & tinggi ---
+    var rb = bel.getBoundingClientRect();
+    var Wb = Math.max(200, 200 * rb.width / Math.max(1, rb.height));
+    var nb = Math.round(16 * Wb / 400), d = '';
+    for (var i = 0; i < nb; i++) {
+      var x = (i + .2 + Math.random() * .6) / nb * Wb;
+      var h = 90 + Math.random() * 95;
+      d += helai(x, h, (Math.random() - .5) * 60, 4 + Math.random() * 3);
+    }
+    bel.innerHTML = svgRumput(Wb, ['#0a1f12', '#173f26', '#2c5e33'], d);
+
+    // --- depan: beberapa gerombol yang bergoyang ---
+    var rd = dep.getBoundingClientRect();
+    var Wd = Math.max(200, 200 * rd.width / Math.max(1, rd.height));
+    var jumlahGerombol = Math.max(5, Math.round(Wd / 90));
+    var lebarG = Wd / jumlahGerombol;
+    dep.innerHTML = '';
+    for (var g = 0; g < jumlahGerombol; g++) {
+      var helaiPerG = 4 + Math.floor(Math.random() * 3);
+      var dg = '';
+      for (var k = 0; k < helaiPerG; k++) {
+        var xg = lebarG * (.1 + .8 * (k + Math.random() * .7) / helaiPerG);
+        dg += helai(xg, 70 + Math.random() * 110, (Math.random() - .5) * 46, 4 + Math.random() * 3.5);
+      }
+      var luar = document.createElement('div');
+      luar.className = 'rumpun';
+      luar.style.left = (g * lebarG / Wd * 100).toFixed(2) + '%';
+      luar.style.width = (lebarG / Wd * 100).toFixed(2) + '%';
+      luar.style.setProperty('--t', (1 + Math.random() * 1.4).toFixed(2) + 's');
+      var dalam = document.createElement('div');
+      dalam.className = 'rumpun-goyang';
+      dalam.style.setProperty('--d', (3 + Math.random() * 2.5).toFixed(2) + 's');
+      dalam.style.setProperty('--g', (-Math.random() * 4).toFixed(2) + 's');
+      dalam.style.setProperty('--a', (2 + Math.random() * 3).toFixed(1) + 'deg');
+      dalam.innerHTML = svgRumput(lebarG, ['#14401f', '#2e8b57', '#8bc34a'], dg);
+      luar.appendChild(dalam);
+      dep.appendChild(luar);
+    }
   }
   var tundaUkur;
   window.addEventListener('resize', function () {
     if (taman.hidden) return;
     clearTimeout(tundaUkur);
-    tundaUkur = setTimeout(function () { gambarSemuaRumput(false); }, 250);
+    tundaUkur = setTimeout(gambarSemuaRumput, 250);
   });
 
   function keTaman() {
     taman.hidden = false;
-    gambarSemuaRumput(true);   // setelah taman tampil, supaya ukuran layarnya terbaca
+    gambarSemuaRumput();   // setelah taman tampil, supaya ukuran layarnya terbaca
     requestAnimationFrame(function () { requestAnimationFrame(function () { taman.classList.add('muncul'); }); });
     dm.classList.add('pergi');
     setTimeout(function () { dm.hidden = true; }, 600);
