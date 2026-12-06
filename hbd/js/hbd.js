@@ -68,27 +68,32 @@
   inputNama.addEventListener('keydown', function (e) { if (e.key === 'Enter') $('btnLanjut').click(); });
   perbaruiJudul();
 
-  // foto: dikecilkan dulu supaya ringan, tidak diunggah ke mana pun
-  inputFoto.addEventListener('change', function () {
-    var f = inputFoto.files && inputFoto.files[0];
-    if (!f) return;
-    if (!/^image\//.test(f.type)) { toast('File itu bukan gambar.'); return; }
-    var url = URL.createObjectURL(f);
+  // kecilkan & potong foto jadi persegi (dipakai di halaman siapkan dan di dialog bikin link)
+  function kecilkanFoto(file, ukuranMaks, kualitas, selesai) {
+    if (!file) return;
+    if (!/^image\//.test(file.type)) { toast('File itu bukan gambar.'); return; }
+    var url = URL.createObjectURL(file);
     var img = new Image();
     img.onload = function () {
       var sisi = Math.min(img.naturalWidth, img.naturalHeight);
-      var ukuran = Math.min(640, sisi);
+      var ukuran = Math.min(ukuranMaks, sisi);
       var cv = document.createElement('canvas');
       cv.width = cv.height = ukuran;
       cv.getContext('2d').drawImage(img, (img.naturalWidth - sisi) / 2, (img.naturalHeight - sisi) / 2, sisi, sisi, 0, 0, ukuran, ukuran);
-      fotoDipilih = cv.toDataURL('image/jpeg', .88);
-      pratinjau.src = fotoDipilih;
-      hapusFoto.hidden = false;
-      catatanFoto.textContent = 'Foto ini yang muncul di akhir.';
       URL.revokeObjectURL(url);
+      selesai(cv.toDataURL('image/jpeg', kualitas));
     };
     img.onerror = function () { toast('Foto tidak bisa dibuka. Coba foto lain.'); URL.revokeObjectURL(url); };
     img.src = url;
+  }
+
+  inputFoto.addEventListener('change', function () {
+    kecilkanFoto(inputFoto.files && inputFoto.files[0], 640, .88, function (data) {
+      fotoDipilih = data;
+      pratinjau.src = data;
+      hapusFoto.hidden = false;
+      catatanFoto.textContent = 'Foto ini yang muncul di akhir.';
+    });
   });
   hapusFoto.addEventListener('click', function () {
     fotoDipilih = null;
@@ -108,18 +113,64 @@
     } catch (e) { musik.muted = false; }
   }
 
+  // pasang nama & foto ke cerita
+  function terapkan(nama, foto) {
+    $('name').textContent = nama || 'Kamu';
+    $('greetingText').textContent = nama ? SAPAAN_DENGAN_NAMA : SAPAAN_TANPA_NAMA;
+    $('imagePath').src = foto || FOTO_DEFAULT;
+    if (nama) document.title = 'Selamat Ulang Tahun, ' + nama + ' · iniapaan bang';
+  }
+
+  function keLilin(nama) {
+    lilin.hidden = false;
+    lilin.classList.remove('pergi');
+    if (nama) lilinJudul.textContent = 'Tiup lilinnya, ' + nama;
+    buatLilin();
+  }
+
   $('btnLanjut').addEventListener('click', function () {
     bukaKunciAudio();
     var n = namaSekarang();
-    $('name').textContent = n || 'Kamu';
-    $('greetingText').textContent = n ? SAPAAN_DENGAN_NAMA : SAPAAN_TANPA_NAMA;
-    $('imagePath').src = fotoDipilih || FOTO_DEFAULT;
-    if (n) document.title = 'Selamat Ulang Tahun, ' + n + ' · iniapaan bang';
+    terapkan(n, fotoDipilih);
     siapkan.classList.add('pergi');
     setTimeout(function () { siapkan.hidden = true; }, 500);
-    lilin.hidden = false;
-    buatLilin();
+    keLilin(n);
   });
+
+  /* ---------- link dari teman: nama & foto sudah dikunci ----------
+     ?id=KODE   → nama + foto diambil dari server (/api/ucapan)
+     ?untuk=Nama → nama saja, foto default
+     halaman siapkan dilewati, pengunjung langsung tiup lilin */
+  var API = '/api/ucapan';
+  var kodeLink = (param.get('id') || '').trim();
+
+  function modeTerkunci(nama, foto) {
+    terapkan(nama, foto);
+    siapkan.hidden = true;
+    $('memuat').hidden = true;
+    keLilin(nama);
+  }
+
+  function cekLink() {
+  if (kodeLink) {
+    siapkan.hidden = true;
+    $('memuat').hidden = false;
+    fetch(API + '?id=' + encodeURIComponent(kodeLink))
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        var img = new Image();
+        var lanjut = function () { modeTerkunci(d.nama || '', d.foto || ''); };
+        if (d.foto) { img.onload = lanjut; img.onerror = lanjut; img.src = d.foto; } else lanjut();
+      })
+      .catch(function () {
+        $('memuat').hidden = true;
+        siapkan.hidden = false;
+        toast('Ucapannya tidak ditemukan atau sudah kedaluwarsa.');
+      });
+  } else if (namaLink) {
+    modeTerkunci(namaLink, '');
+  }
+  }
 
   /* ================= 2. LILIN ================= */
   var batang = [], sisa = 0;
@@ -162,6 +213,14 @@
 
   // tap satu-satu, atau tekan lalu usap melewati beberapa lilin
   var mengusap = false;
+  // sentuhan pertama di layar lilin dipakai untuk mengizinkan musik (perlu di iPhone)
+  var audioTerbuka = false;
+  lilin.addEventListener('pointerdown', function () {
+    if (audioTerbuka) return;
+    audioTerbuka = true;
+    bukaKunciAudio();
+  }, true);
+
   deret.addEventListener('pointerdown', function (e) {
     mengusap = true;
     var b = e.target.closest('.batang');
@@ -379,29 +438,89 @@
   });
 
   $('btnBuatLink').addEventListener('click', function () {
+    var fotoTeman = null;
     var wadah = document.createElement('div');
-    var p = document.createElement('p');
-    p.textContent = 'Tulis nama teman yang sedang ulang tahun. Namanya akan muncul di sapaan pembuka.';
-    var input = document.createElement('input');
-    input.type = 'text';
-    input.maxLength = 24;
-    input.placeholder = 'Nama teman';
-    function buatLink() {
-      var n = input.value.trim().replace(/\s+/g, ' ');
-      return location.origin + location.pathname + (n ? '?untuk=' + encodeURIComponent(n) : '');
+    wadah.innerHTML =
+      '<p>Isi nama dan foto teman yang sedang ulang tahun. Saat link dibuka, semuanya sudah siap dan dia tinggal tiup lilin.</p>' +
+      '<input type="text" id="linkNama" maxlength="24" placeholder="Nama teman" autocomplete="off">' +
+      '<div class="link-foto">' +
+        '<img id="linkPratinjau" src="' + FOTO_DEFAULT + '" alt="">' +
+        '<div class="link-foto-teks">' +
+          '<label class="tombol tombol-garis tombol-kecil" for="linkFoto">Pilih foto</label>' +
+          '<span id="linkFotoCatatan">Opsional. Tanpa foto, pakai foto default.</span>' +
+        '</div>' +
+        '<input type="file" id="linkFoto" accept="image/*" hidden>' +
+      '</div>';
+    var inputN = wadah.querySelector('#linkNama');
+    var inputF = wadah.querySelector('#linkFoto');
+    inputF.addEventListener('change', function () {
+      kecilkanFoto(inputF.files && inputF.files[0], 480, .82, function (data) {
+        fotoTeman = data;
+        wadah.querySelector('#linkPratinjau').src = data;
+        wadah.querySelector('#linkFotoCatatan').textContent = 'Foto ini yang muncul di akhir.';
+      });
+    });
+
+    function tampilkanSiap(url, nama, foto) {
+      var isi = document.createElement('div');
+      isi.innerHTML = '<div class="link-siap"><img alt=""><div><b></b><span>Link siap dibagikan</span></div></div>';
+      isi.querySelector('img').src = foto || FOTO_DEFAULT;
+      isi.querySelector('b').textContent = nama || 'Tanpa nama';
+      $('dialogJudul').textContent = 'Link sudah jadi';
+      $('dialogIsi').innerHTML = '';
+      $('dialogIsi').appendChild(isi);
+      var bar = $('dialogTombol');
+      bar.innerHTML = '';
+      var tutup = document.createElement('button');
+      tutup.type = 'button'; tutup.className = 'tombol tombol-kecil tombol-garis'; tutup.textContent = 'Tutup';
+      tutup.addEventListener('click', function () { $('dialog').hidden = true; });
+      var salin = document.createElement('button');
+      salin.type = 'button'; salin.className = 'tombol tombol-kecil tombol-garis'; salin.textContent = 'Salin link';
+      salin.addEventListener('click', function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast('Link disalin. Tinggal tempel di chat.'); }, function () { toast('Link gagal disalin. Coba lagi.'); });
+        else toast('Link gagal disalin. Coba lagi.');
+      });
+      bar.appendChild(tutup);
+      bar.appendChild(salin);
+      if (navigator.share) {
+        var bagi = document.createElement('button');
+        bagi.type = 'button'; bagi.className = 'tombol tombol-kecil tombol-oranye'; bagi.textContent = 'Bagikan';
+        bagi.addEventListener('click', function () {
+          navigator.share({ title: 'Selamat ulang tahun' + (nama ? ', ' + nama : ''), url: url }).catch(function () {});
+        });
+        bar.appendChild(bagi);
+      } else salin.className = 'tombol tombol-kecil tombol-oranye';
+      bar.lastChild.focus();
     }
-    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') $('dialogTombol').lastChild.click(); });
-    wadah.appendChild(p); wadah.appendChild(input);
+
+    function buatLink(tombol) {
+      var nama = inputN.value.trim().replace(/\s+/g, ' ').slice(0, 24);
+      var dasar = location.origin + location.pathname;
+      if (!fotoTeman) {
+        tampilkanSiap(dasar + (nama ? '?untuk=' + encodeURIComponent(nama) : ''), nama, null);
+        return;
+      }
+      tombol.disabled = true;
+      tombol.textContent = 'Menyimpan…';
+      fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nama: nama, foto: fotoTeman }) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (d) { tampilkanSiap(dasar + '?id=' + encodeURIComponent(d.id), nama, fotoTeman); })
+        .catch(function () {
+          // penyimpanan foto belum aktif: tetap buat link dengan nama saja
+          toast('Foto belum bisa disimpan. Link dibuat dengan nama saja.');
+          tampilkanSiap(dasar + (nama ? '?untuk=' + encodeURIComponent(nama) : ''), nama, null);
+        });
+    }
+
     dialog('Bikin link buat teman', wadah, [
       { teks: 'Tutup' },
-      { teks: navigator.share ? 'Bagikan' : 'Salin link', utama: true, aksi: function () {
-        var u = buatLink();
-        if (navigator.share) { navigator.share({ title: 'Selamat ulang tahun', url: u }).catch(function () {}); return; }
-        if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { toast('Link disalin. Tinggal tempel di chat.'); }, function () { toast('Link gagal disalin. Coba lagi.'); });
-        else toast('Link gagal disalin. Coba lagi.');
-      } }
+      { teks: 'Buat link', utama: true, aksi: function () { buatLink($('dialogTombol').lastChild); return false; } }
     ]);
+    inputN.addEventListener('keydown', function (e) { if (e.key === 'Enter') buatLink($('dialogTombol').lastChild); });
   });
 
   document.addEventListener('contextmenu', function (e) { if (e.target.tagName === 'IMG') e.preventDefault(); });
+
+  // dijalankan paling akhir, setelah semua bagian siap
+  cekLink();
 })();
