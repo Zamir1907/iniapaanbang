@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Selamat Ulang Tahun · iniapaan bang</title>
+<meta name="description" content="Ucapan ulang tahun dari iniapaan bang.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..110,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/hbd.css">
+</head>
+<body>
+
+<!-- ================= 1. SIAPKAN ================= -->
+<section class="layar-penuh siapkan" id="siapkan" aria-labelledby="siapkanJudul">
+  <div class="kartu-siap">
+    <a class="logo" href="../" aria-label="iniapaan bang"><span class="logo-a">iniapaan</span><span class="logo-b">bang</span></a>
+    <h1 id="siapkanJudul">Ada ucapan ulang tahun <span id="judulUntuk">buat kamu</span></h1>
+    <p class="siap-sub">Sebelum mulai, kamu bisa isi nama dan pilih foto. Dua-duanya boleh dilewati.</p>
+
+    <label class="isian">
+      <span class="isian-label">Nama</span>
+      <input type="text" id="inputNama" maxlength="24" placeholder="Nama panggilan" autocomplete="off" spellcheck="false">
+    </label>
+
+    <div class="isian">
+      <span class="isian-label">Foto <small>(opsional)</small></span>
+      <div class="pilih-foto">
+        <img id="pratinjauFoto" src="img/nasi-goreng.jpg" alt="Pratinjau foto" width="72" height="72">
+        <div class="pilih-foto-teks">
+          <label class="tombol tombol-garis tombol-kecil" for="inputFoto">Pilih foto</label>
+          <button type="button" class="tautan-kecil" id="hapusFoto" hidden>Pakai default</button>
+          <p class="isian-catatan" id="catatanFoto">Kalau kosong, yang muncul nasi goreng.</p>
+        </div>
+        <input type="file" id="inputFoto" accept="image/*" hidden>
+      </div>
+      <p class="isian-catatan kecil">Foto cuma dipakai di perangkat ini dan tidak diunggah ke mana pun.</p>
+    </div>
+
+    <button type="button" class="tombol tombol-oranye tombol-lebar" id="btnLanjut">Lanjut</button>
+  </div>
+</section>
+
+<!-- ================= 2. TIUP LILIN ================= -->
+<section class="layar-penuh lilin" id="lilin" aria-labelledby="lilinJudul" hidden>
+  <h2 class="lilin-judul" id="lilinJudul">Tiup lilinnya dulu</h2>
+  <p class="lilin-sub" id="lilinSub">Tap lilinnya satu per satu, atau usap di atasnya.</p>
+
+  <div class="kue" id="kue">
+    <div class="deret-lilin" id="deretLilin"></div>
+    <svg class="kue-gambar" viewBox="0 0 320 210" aria-hidden="true">
+      <ellipse cx="160" cy="196" rx="150" ry="12" fill="#000" opacity=".5"/>
+      <rect x="20" y="168" width="280" height="22" rx="11" fill="#2a2a2a"/>
+      <rect x="40" y="96" width="240" height="80" rx="10" fill="#3a2414"/>
+      <rect x="40" y="96" width="240" height="80" rx="10" fill="url(#gTingkat)"/>
+      <path d="M40 106 q0-10 10-10 h220 q10 0 10 10 v14 q-12 10-24 0 t-24 0 -24 0 -24 0 -24 0 -24 0 -24 0 -24 0 -24 0 -24 0 z" fill="#fe9000"/>
+      <rect x="40" y="146" width="240" height="6" fill="#fe9000" opacity=".55"/>
+      <rect x="72" y="38" width="176" height="64" rx="9" fill="#4a2e18"/>
+      <path d="M72 47 q0-9 9-9 h158 q9 0 9 9 v10 q-11 9-22 0 t-22 0 -22 0 -22 0 -22 0 -22 0 -22 0 -22 0 z" fill="#ffb347"/>
+      <defs><linearGradient id="gTingkat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>
+    </svg>
+  </div>
+
+  <div class="lilin-aksi">
+    <button type="button" class="tombol tombol-garis" id="btnMic">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Tiup pakai mikrofon
+    </button>
+    <div class="meter" id="meter" hidden><span id="meterIsi"></span></div>
+  </div>
+  <p class="lilin-catatan" id="lilinCatatan">Suara mikrofon cuma dibaca di perangkat ini, tidak direkam.</p>
+</section>
+
+<!-- ================= 3. CERITA ================= -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="music/hbd.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="cerita">
+  <div class="one">
+    <h1 class="one">Hai, <span id="name">Kamu</span></h1>
+    <p class="two" id="greetingText">Namamu unik ya, sama seperti dirimu.</p>
+  </div>
+
+  <div class="three">
+    <p>Selamat ulang tahun!</p>
+  </div>
+
+  <div class="four">
+    <div class="text-box">
+      <p class="hbd-chatbox">Di hari yang istimewa ini, aku berharap semesta selalu merayakan setiap langkahmu dengan kebaikan. Semoga umur baru ini membuka jalan bagi cerita-cerita indah, tawa yang lebih lepas, dan keberuntungan yang tidak pernah putus untuk hidupmu.</p>
+      <button type="button" class="fake-btn" id="wishButton">Kirim ucapan</button>
+    </div>
+  </div>
+
+  <div class="five">
+    <p class="idea-1">Awalnya aku cuma mau ngucapin selamat ulang tahun biasa.</p>
+    <p class="idea-2">Tapi kemudian aku berpikir,<br>"Kenapa nggak bikin sesuatu yang istimewa buat kamu?"</p>
+    <p class="idea-3">Aku sadar, aku pengen bikin sesuatu yang beda.<br><strong>Sesuatu yang bisa bikin kamu senyum dan merasa istimewa.</strong></p>
+    <p class="idea-4">Karena,</p>
+    <p class="idea-5">Kamu istimewa <span>:)</span></p>
+    <p class="idea-6"><span>J</span><span>A</span><span>D</span><span>I</span></p>
+  </div>
+
+  <div class="six">
+    <div class="foto-wadah">
+      <img src="img/nasi-goreng.jpg" alt="Foto" class="profile-picture" id="imagePath">
+      <img src="img/hat.svg" alt="" class="hat">
+    </div>
+    <div class="wish">
+      <h3 class="wish-hbd">Happy Birthday!</h3>
+      <h5 class="wish-text">Selamat ulang tahun, ya! Semoga hari ini indah seperti dirimu.<br>Doa terbaik selalu menyertaimu di hari istimewamu.</h5>
+    </div>
+  </div>
+
+  <div class="seven">
+    <div class="ballons">
+      <img src="img/ballon2.svg" alt=""><img src="img/ballon1.svg" alt=""><img src="img/ballon3.svg" alt="">
+      <img src="img/ballon2.svg" alt=""><img src="img/ballon1.svg" alt=""><img src="img/ballon3.svg" alt="">
+      <img src="img/ballon2.svg" alt=""><img src="img/ballon1.svg" alt=""><img src="img/ballon3.svg" alt="">
+    </div>
+  </div>
+
+  <div class="eight" aria-hidden="true">
+    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20"/></svg><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20"/></svg>
+    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20"/></svg><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20"/></svg>
+    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20"/></svg><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20"/></svg>
+    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20"/></svg><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20"/></svg>
+    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20"/></svg>
+  </div>
+</div>
+
+<!-- tombol akhir -->
+<div class="akhir" id="akhir" hidden>
+  <button type="button" class="tombol tombol-oranye" id="btnUlang">Putar ulang</button>
+  <button type="button" class="tombol tombol-garis" id="btnBuatLink">Bikin link buat teman</button>
+  <a class="tombol tombol-garis" href="../">Ke iniapaan bang</a>
+</div>
+
+<!-- dialog -->
+<div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogJudul" hidden>
+  <div class="dialog-kotak">
+    <h3 id="dialogJudul"></h3>
+    <div id="dialogIsi"></div>
+    <div class="dialog-tombol" id="dialogTombol"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- tombol suara (muncul saat cerita berjalan) -->
+<button type="button" class="tombol-suara" id="btnSuara" aria-label="Bisukan musik" hidden>
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h4l5-4v13l-5-4H4z" fill="currentColor"/><path class="gelombang" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+</button>
+
+<noscript><p class="tanpa-js">Aktifkan JavaScript untuk membuka ucapan ini.</p></noscript>
+
+<script src="js/TweenMax.min.js"></script>
+<script src="js/hbd.js"></script>
+</body>
+</html>

@@ -22,12 +22,14 @@ IAB.konten = [
     viewsSingkat: '21 jt',
     waktu: '2 hari yang lalu',
     suka: '1,4 jt',
-    tujuan: 'dmVkLnNlZ2FwLnhhWnlidGVyY2VzLy86c3B0dGg=',
-    catatanLayar: 'Halaman ucapan ini dibuka di tab baru.',
+    tujuan: 'bG10aC54ZWRuaS9kYmg=',   // hbd/index.html di repo ini
+    catatanLayar: 'Tiup lilinnya dulu. Halaman ucapan dibuka di tab baru.',
     deskripsi: [
       'Ada satu halaman kecil yang saya siapkan khusus untuk hari ulang tahun. Isinya bukan sesuatu yang mewah, cuma ucapan yang ditulis pelan-pelan supaya nggak terasa seperti template yang di-copy dari grup keluarga.',
       'Ulang tahun sering lewat begitu saja. Notifikasi ramai sebentar, lalu hari kembali biasa. Padahal hari itu pantas dipakai untuk berhenti sebentar, melihat ke belakang, dan menghargai diri sendiri yang sudah bertahan sejauh ini. Bertambah umur bukan cuma soal angka, tapi soal hal-hal yang berhasil kamu lewati tanpa banyak orang tahu.',
-      'Kalau hari ini bukan ulang tahunmu, simpan dulu halamannya. Kirimkan ke teman yang sedang berulang tahun, atau buka lagi saat giliranmu tiba.',
+      'Sebelum mulai, kamu bisa menulis nama dan memilih foto sendiri. Fotonya muncul di bagian akhir. Kalau dilewati, yang muncul nasi goreng. Foto hanya dipakai di perangkatmu dan tidak diunggah ke mana pun.',
+      'Setelah itu, tiup lilinnya. Bisa dengan tap, usap, atau benar-benar meniup ke mikrofon HP.',
+      'Kalau hari ini bukan ulang tahunmu, simpan dulu halamannya. Di bagian akhir ada tombol untuk membuat link dengan nama temanmu, jadi sapaannya langsung menyebut nama dia.',
       'Satu saran: buka saat kamu punya waktu luang, baca sampai habis, dan jangan buru-buru menutupnya.'
     ],
     komentar: [
