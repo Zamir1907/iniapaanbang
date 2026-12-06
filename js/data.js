@@ -159,36 +159,38 @@ komentar: [
   }
 ]
   },
-  {
-    id: 'sean-opry-snapping-fingers',
-    jenis: 'video',
-    judul: "Sean O'Pry Snapping Fingers",
-    thumb: 'assets/img/poster-sean-opry.jpg',
-    durasi: '0:18',
-    views: '48.215.930',
-    viewsSingkat: '48 jt',
-    waktu: '4 hari yang lalu',
-    suka: '3,6 jt',
-    src: 'assets/video/sean-opry-snapping-fingers.mp4',
-    deskripsi: [
-      "Potongan hitam-putih Sean O'Pry yang sering dipakai sebagai template edit, terutama bagian jentikan jarinya yang pas dijadikan titik transisi.",
-      "Sean O'Pry adalah model asal Kennesaw, Georgia, Amerika Serikat, lahir 5 Juli 1989. Kariernya naik cepat: tahun 2009 Forbes menobatkannya sebagai model pria paling sukses di dunia, dan tahun 2014 ia tampil sebagai pemeran kekasih Taylor Swift di video klip \"Blank Space\".",
-      'Kalau mau dipakai sebagai template:',
-      '• Taruh jentikan jari tepat di ketukan (beat) lagu supaya transisinya terasa pas.',
-      '• Pakai potongan langsung (hard cut) di momen jentikan, bukan efek fade.',
-      '• Pertahankan warna hitam-putihnya agar nuansanya tetap sama dari awal sampai akhir.'
-    ],
-    komentar: [
-      { u: 'kezia.mrgrt', t: '3 hari yang lalu', s: '56 rb', isi: 'dari dulu nyari versi jernih yang ini, akhirnya nemu' },
-      { u: 'fahmiii_', t: '3 hari yang lalu', s: '31 rb', isi: 'pantes mukanya familiar, ternyata yang di blank space' },
-      { u: 'vina.oktav', t: '3 hari yang lalu', s: '18 rb', isi: 'tips hard cut-nya ngebantu banget, editanku jadi lebih rapi' },
-      { u: 'bimaputra.s', t: '2 hari yang lalu', s: '9,9 rb', isi: 'jentikannya pas banget buat transisi, ga perlu efek aneh aneh' },
-      { u: 'angelinee_', t: '2 hari yang lalu', s: '7,1 rb', isi: 'model terbaik dunia 2009 ternyata. pantes' },
-      { u: 'denny.krn', t: '1 hari yang lalu', s: '3,3 rb', isi: 'udah dipake buat edit, viewsnya lumayan naik' },
-      { u: 'febrianti.n', t: '19 jam yang lalu', s: '1,4 rb', isi: 'kualitasnya masih bagus walau udah di-download berkali kali' },
-      { u: 'rangga_adt', t: '6 jam yang lalu', s: '220', isi: 'ini mah template sejuta umat, tapi tetep enak dipake' }
-    ]
-  },
+{
+  id: 'ensiklopedia-jomok-sungut-lele',
+  jenis: 'video',
+  judul: 'Ensiklopedia Lengkap Karakter Jomok Sungut Lele',
+  thumb: 'assets/img/poster-ensiklopedia-jomok-sungut-lele.jpg',
+  durasi: '3:39',
+  views: '15.482.907',
+  viewsSingkat: '15 jt',
+  waktu: '5 jam yang lalu',
+  suka: '1,1 jt',
+  src: 'assets/video/ensiklopedia-karakter-jomok-sungut-lele.mp4',
+
+  deskripsi: [
+    'Mengenal berbagai karakter yang pernah meramaikan tren Jomok Sungut Lele. Mulai dari tokoh-tokoh populer, karakter dengan julukan nyentrik, sampai sosok yang namanya mungkin sudah tidak asing lagi di kalangan penikmat meme internet.',
+
+    'Video ini merangkum puluhan karakter dalam satu kompilasi, termasuk Rusdi Ngawi, Ambatukam, Amin Gunung Kidul, Fuad, Mr. Ironi, Rehan Wangsaf, Norman, Xin Fu Tang, Bunda Rahma, hingga berbagai nama unik lainnya.',
+
+    'Pembahasannya dibagi ke dalam beberapa kelompok, mulai dari tokoh populer, kelompok preman dan musikal, variasi karakter hiburan, legenda dan karakter horor, hingga deretan karakter lainnya seperti Ice Cream Guy, Granger Ngawi, Ricardo Milos, Negan, Carl, dan Reza Auditor.',
+
+    'Sebuah rangkuman untuk mengenali nama-nama, julukan, dan karakter yang menjadi bagian dari fenomena meme ini. Siapa tahu ada karakter yang pernah kamu temui, tetapi belum tahu namanya.'
+  ],
+  komentar: [
+    { u: 'reyhan.adtya', t: '4 jam yang lalu', s: '12 rb', isi: 'ternyata karakternya sebanyak ini 😭' },
+    { u: 'salsaa_nf', t: '4 jam yang lalu', s: '8,4 rb', isi: 'Rusdi Ngawi tetap punya tempat tersendiri wkwk' },
+    { u: 'bimaarya', t: '3 jam yang lalu', s: '5,1 rb', isi: 'bagian karakter horor malah bikin ngakak' },
+    { u: 'dewi.kartika', t: '3 jam yang lalu', s: '2,9 rb', isi: 'baru sadar beberapa nama ini ternyata satu tren' },
+    { u: 'fikriramadhan_', t: '2 jam yang lalu', s: '1,7 rb', isi: 'Fuad Krueger sama Silence Man 😭' },
+    { u: 'nadiaputri.s', t: '1 jam yang lalu', s: '904', isi: 'ini bisa jadi arsip sejarah per-meme-an' },
+    { u: 'galang.prtm', t: '42 menit yang lalu', s: '311', isi: 'admin lebih jomok dari member sungut lele awokawok' },
+    { u: 'ayuu.lestari', t: '15 menit yang lalu', s: '58', isi: 'ternyata masih banyak yang belum aku kenal' }
+  ]
+},
   {
     id: 'gta-vi-ngawi-city',
     jenis: 'video',
@@ -244,6 +246,36 @@ komentar: [
       { u: 'teguh_ws', t: '1 hari yang lalu', s: '3,7 rb', isi: 'yang pake topi biru itu ketua gengnya pasti' },
       { u: 'amandaa.ps', t: '15 jam yang lalu', s: '1,2 rb', isi: 'nonton baki gara gara meme ini, ternyata seru' },
       { u: 'zaki.mahendra', t: '5 jam yang lalu', s: '156', isi: 'jmk48 konsisten banget kontennya' }
+    ]
+  },
+   {
+    id: 'sean-opry-snapping-fingers',
+    jenis: 'video',
+    judul: "Sean O'Pry Snapping Fingers",
+    thumb: 'assets/img/poster-sean-opry.jpg',
+    durasi: '0:18',
+    views: '48.215.930',
+    viewsSingkat: '48 jt',
+    waktu: '4 hari yang lalu',
+    suka: '3,6 jt',
+    src: 'assets/video/sean-opry-snapping-fingers.mp4',
+    deskripsi: [
+      "Potongan hitam-putih Sean O'Pry yang sering dipakai sebagai template edit, terutama bagian jentikan jarinya yang pas dijadikan titik transisi.",
+      "Sean O'Pry adalah model asal Kennesaw, Georgia, Amerika Serikat, lahir 5 Juli 1989. Kariernya naik cepat: tahun 2009 Forbes menobatkannya sebagai model pria paling sukses di dunia, dan tahun 2014 ia tampil sebagai pemeran kekasih Taylor Swift di video klip \"Blank Space\".",
+      'Kalau mau dipakai sebagai template:',
+      '• Taruh jentikan jari tepat di ketukan (beat) lagu supaya transisinya terasa pas.',
+      '• Pakai potongan langsung (hard cut) di momen jentikan, bukan efek fade.',
+      '• Pertahankan warna hitam-putihnya agar nuansanya tetap sama dari awal sampai akhir.'
+    ],
+    komentar: [
+      { u: 'kezia.mrgrt', t: '3 hari yang lalu', s: '56 rb', isi: 'dari dulu nyari versi jernih yang ini, akhirnya nemu' },
+      { u: 'fahmiii_', t: '3 hari yang lalu', s: '31 rb', isi: 'pantes mukanya familiar, ternyata yang di blank space' },
+      { u: 'vina.oktav', t: '3 hari yang lalu', s: '18 rb', isi: 'tips hard cut-nya ngebantu banget, editanku jadi lebih rapi' },
+      { u: 'bimaputra.s', t: '2 hari yang lalu', s: '9,9 rb', isi: 'jentikannya pas banget buat transisi, ga perlu efek aneh aneh' },
+      { u: 'angelinee_', t: '2 hari yang lalu', s: '7,1 rb', isi: 'model terbaik dunia 2009 ternyata. pantes' },
+      { u: 'denny.krn', t: '1 hari yang lalu', s: '3,3 rb', isi: 'udah dipake buat edit, viewsnya lumayan naik' },
+      { u: 'febrianti.n', t: '19 jam yang lalu', s: '1,4 rb', isi: 'kualitasnya masih bagus walau udah di-download berkali kali' },
+      { u: 'rangga_adt', t: '6 jam yang lalu', s: '220', isi: 'ini mah template sejuta umat, tapi tetep enak dipake' }
     ]
   }
 ];
