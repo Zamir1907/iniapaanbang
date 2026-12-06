@@ -3,307 +3,135 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>1 pesan baru · iniapaan bang</title>
-<meta name="description" content="Ada pesan buat kamu.">
+<title>iniapaan bang</title>
+<meta name="description" content="iniapaan bang community oleh @mzacky19.">
 <meta name="theme-color" content="#0d0d0d">
-<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..110,300..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dm.css">
-<link rel="stylesheet" href="css/bunga.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..110,400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/dasar.css">
+<link rel="stylesheet" href="css/gerbang.css">
+<link rel="stylesheet" href="css/beranda.css">
+<link rel="stylesheet" href="css/tonton.css">
 </head>
-<body>
+<body class="di-gerbang">
 
-<!-- ================= 1. NOTIFIKASI ================= -->
-<section class="layar notif-layar" id="notifLayar" aria-labelledby="notifJudul">
-  <p class="jam" id="jam">00.00</p>
-  <p class="tanggal" id="tanggal"></p>
-  <button type="button" class="notif" id="btnBuka">
-    <img src="../assets/img/profil.jpg" alt="" class="notif-foto">
-    <span class="notif-teks">
-      <span class="notif-atas"><b id="notifJudul">mzacky19</b><span class="centang-oranye" aria-label="terverifikasi"></span><span class="notif-waktu">sekarang</span></span>
-      <span class="notif-isi">mengirim pesan untukmu</span>
-    </span>
-  </button>
-  <p class="notif-ajak">Ketuk untuk membuka</p>
+<!-- ================= GERBANG UMUR ================= -->
+<section class="gerbang" id="gerbang" aria-labelledby="gerbangJudul">
+  <div class="gerbang-isi">
+    <p class="logo logo-besar" aria-label="iniapaan bang"><span class="logo-a">iniapaan</span><span class="logo-b">bang</span></p>
+    <p class="gerbang-lencana">18+</p>
+    <h1 class="gerbang-judul" id="gerbangJudul">Khusus pengguna berusia 18 tahun ke atas</h1>
+    <p class="gerbang-teks">Situs ini memuat konten yang ditujukan untuk pengguna dewasa. Dengan menekan <b>Saya 18+, Masuk</b>, kamu menyatakan bahwa usiamu sudah 18 tahun atau lebih, dan bahwa mengakses konten seperti ini diperbolehkan di tempat kamu berada.</p>
+    <div class="gerbang-tombol">
+      <button type="button" class="tombol tombol-oranye" id="btnUdah">Saya 18+, Masuk</button>
+      <button type="button" class="tombol tombol-garis" id="btnBelum">Keluar</button>
+    </div>
+    <p class="gerbang-kecil">Pilihan ini disimpan selama sesi berlangsung. Kalau di bawah 18 tahun, silakan tekan Keluar.</p>
+  </div>
 </section>
 
-<!-- ================= 2. DM ================= -->
-<section class="layar dm" id="dm" hidden aria-label="Percakapan dengan mzacky19">
-  <header class="dm-kepala">
-    <a class="dm-balik" href="../" aria-label="Kembali ke iniapaan bang">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-    <img src="../assets/img/profil.jpg" alt="" class="dm-foto">
-    <div class="dm-nama">
-      <p><b>mzacky19</b><span class="centang-oranye" aria-label="terverifikasi"></span></p>
-      <p class="dm-status" id="dmStatus">Aktif sekarang</p>
-    </div>
+<!-- ================= INTRO ================= -->
+<section class="intro" id="intro" aria-hidden="true">
+  <video id="videoIntro" src="assets/video/intro.mp4" playsinline preload="auto"></video>
+  <div class="intro-kotak" id="introKotak"></div>
+</section>
+
+<!-- ================= BERANDA ================= -->
+<div class="situs" id="situs">
+  <header class="kepala">
+    <a class="logo" href="#" id="logoBeranda" aria-label="iniapaan bang, ke beranda"><span class="logo-a">iniapaan</span><span class="logo-b">bang</span></a>
+    <form class="cari" id="formCari" role="search">
+      <input type="search" id="inputCari" placeholder="Cari" aria-label="Cari" autocomplete="off">
+      <button type="submit" aria-label="Cari">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+    <p class="kepala-kanan">community</p>
   </header>
 
-  <div class="dm-isi" id="dmIsi" aria-live="polite">
-    <div class="dm-profil">
-      <img src="../assets/img/profil.jpg" alt="">
-      <p class="dm-profil-nama">mzacky19 <span class="centang-oranye"></span></p>
-      <p class="dm-profil-sub">238 jt pengikut · iniapaan bang</p>
+  <section class="profil-kanal" aria-label="Profil kanal">
+    <img class="profil-foto" src="assets/img/profil.jpg" alt="Foto profil mzacky19" width="96" height="96">
+    <div class="profil-teks">
+      <h1 class="profil-nama">mzacky19 <span class="centang-oranye" aria-label="Akun terverifikasi"></span></h1>
+      <p class="profil-sub"><span id="profilHandle">@mzacky19</span> · <span id="profilPengikut">238 jt pengikut</span> · <span id="profilJumlah">6 konten</span></p>
+      <p class="profil-bio" id="profilBio"></p>
     </div>
-    <p class="dm-hari">Hari ini</p>
-    <div id="daftarPesan"></div>
-  </div>
+    <button type="button" class="tombol tombol-putih tombol-ikuti" id="btnIkuti" aria-pressed="false">Ikuti</button>
+  </section>
 
-  <footer class="dm-kaki" id="dmKaki">
-    <div class="balasan" id="balasan" hidden>
-      <button type="button" class="chip chip-ya" id="btnBoleh">Boleh</button>
-      <button type="button" class="chip chip-tidak" id="btnGamau">Gamau</button>
-    </div>
-    <div class="dm-ketik" aria-hidden="true">
-      <span>Kirim pesan…</span>
-    </div>
+  <nav class="tab" id="tab" aria-label="Filter">
+    <button type="button" class="aktif" data-filter="semua">Semua</button>
+    <button type="button" data-filter="video">Video</button>
+    <button type="button" data-filter="audio">Musik</button>
+    <button type="button" data-filter="tautan">Tautan</button>
+  </nav>
+
+  <main class="beranda">
+    <h2 class="judul-bagian" id="judulBagian">Populer</h2>
+    <div class="grid" id="grid"></div>
+    <p class="kosong" id="kosong" hidden>Tidak ada hasil. Coba kata kunci lain.</p>
+  </main>
+
+  <footer class="kaki">
+    <p class="logo logo-kecil"><span class="logo-a">iniapaan</span><span class="logo-b">bang</span></p>
+    <p>© <span id="tahun">2026</span> iniapaan bang · @mzacky19</p>
   </footer>
-</section>
+</div>
 
-<!-- ================= 3. TAMAN BUNGA ================= -->
-<section class="taman" id="taman" hidden aria-label="Bunga untuk kamu">
-  <div class="night"></div>
-  <p class="taman-teks" id="tamanTeks">Nggak seindah bunga asli, tapi aku bikinnya khusus buat kamu.</p>
-  <div class="rumput rumput-belakang" id="rumputBelakang" aria-hidden="true"></div>
-  <div class="flowers">
-
-    <!-- Flower 1 -->
-    <div class="flower flower--1">
-      <div class="flower__leafs flower__leafs--1">
-        <div class="flower__leaf flower__leaf--1"></div>
-        <div class="flower__leaf flower__leaf--2"></div>
-        <div class="flower__leaf flower__leaf--3"></div>
-        <div class="flower__leaf flower__leaf--4"></div>
-        <div class="flower__white-circle"></div>
-        <div class="flower__light flower__light--1"></div>
-        <div class="flower__light flower__light--2"></div>
-        <div class="flower__light flower__light--3"></div>
-        <div class="flower__light flower__light--4"></div>
-        <div class="flower__light flower__light--5"></div>
-        <div class="flower__light flower__light--6"></div>
-        <div class="flower__light flower__light--7"></div>
-        <div class="flower__light flower__light--8"></div>
-      </div>
-      <div class="flower__line">
-        <div class="flower__line__leaf flower__line__leaf--1"></div>
-        <div class="flower__line__leaf flower__line__leaf--2"></div>
-        <div class="flower__line__leaf flower__line__leaf--3"></div>
-        <div class="flower__line__leaf flower__line__leaf--4"></div>
-        <div class="flower__line__leaf flower__line__leaf--5"></div>
-        <div class="flower__line__leaf flower__line__leaf--6"></div>
-      </div>
-    </div>
-
-    <!-- Flower 2 -->
-    <div class="flower flower--2">
-      <div class="flower__leafs flower__leafs--2">
-        <div class="flower__leaf flower__leaf--1"></div>
-        <div class="flower__leaf flower__leaf--2"></div>
-        <div class="flower__leaf flower__leaf--3"></div>
-        <div class="flower__leaf flower__leaf--4"></div>
-        <div class="flower__white-circle"></div>
-        <div class="flower__light flower__light--1"></div>
-        <div class="flower__light flower__light--2"></div>
-        <div class="flower__light flower__light--3"></div>
-        <div class="flower__light flower__light--4"></div>
-        <div class="flower__light flower__light--5"></div>
-        <div class="flower__light flower__light--6"></div>
-        <div class="flower__light flower__light--7"></div>
-        <div class="flower__light flower__light--8"></div>
-      </div>
-      <div class="flower__line">
-        <div class="flower__line__leaf flower__line__leaf--1"></div>
-        <div class="flower__line__leaf flower__line__leaf--2"></div>
-        <div class="flower__line__leaf flower__line__leaf--3"></div>
-        <div class="flower__line__leaf flower__line__leaf--4"></div>
-      </div>
-    </div>
-
-    <!-- Flower 3 -->
-    <div class="flower flower--3">
-      <div class="flower__leafs flower__leafs--3">
-        <div class="flower__leaf flower__leaf--1"></div>
-        <div class="flower__leaf flower__leaf--2"></div>
-        <div class="flower__leaf flower__leaf--3"></div>
-        <div class="flower__leaf flower__leaf--4"></div>
-        <div class="flower__white-circle"></div>
-        <div class="flower__light flower__light--1"></div>
-        <div class="flower__light flower__light--2"></div>
-        <div class="flower__light flower__light--3"></div>
-        <div class="flower__light flower__light--4"></div>
-        <div class="flower__light flower__light--5"></div>
-        <div class="flower__light flower__light--6"></div>
-        <div class="flower__light flower__light--7"></div>
-        <div class="flower__light flower__light--8"></div>
-      </div>
-      <div class="flower__line">
-        <div class="flower__line__leaf flower__line__leaf--1"></div>
-        <div class="flower__line__leaf flower__line__leaf--2"></div>
-        <div class="flower__line__leaf flower__line__leaf--3"></div>
-        <div class="flower__line__leaf flower__line__leaf--4"></div>
-      </div>
-    </div>
-
-    <!-- g-long (tapered stem + curved top) -->
-    <div class="grow-ans" style="--d:1.2s">
-      <div class="flower__g-long">
-        <div class="flower__g-long__top"></div>
-        <div class="flower__g-long__bottom"></div>
-      </div>
-    </div>
-
-    <!-- Grass 1 -->
-    <div class="growing-grass">
-      <div class="flower__grass flower__grass--1">
-        <div class="flower__grass--top"></div>
-        <div class="flower__grass--bottom"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--1"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--2"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--3"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--4"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--5"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--6"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--7"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--8"></div>
-        <div class="flower__grass__overlay"></div>
-      </div>
-    </div>
-
-    <!-- Grass 2 -->
-    <div class="growing-grass">
-      <div class="flower__grass flower__grass--2">
-        <div class="flower__grass--top"></div>
-        <div class="flower__grass--bottom"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--1"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--2"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--3"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--4"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--5"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--6"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--7"></div>
-        <div class="flower__grass__leaf flower__grass__leaf--8"></div>
-        <div class="flower__grass__overlay"></div>
-      </div>
-    </div>
-
-    <!-- Big side leaves -->
-    <div class="grow-ans" style="--d:2.4s">
-      <div class="flower__g-right flower__g-right--1"><div class="leaf"></div></div>
-    </div>
-    <div class="grow-ans" style="--d:2.8s">
-      <div class="flower__g-right flower__g-right--2"><div class="leaf"></div></div>
-    </div>
-
-    <!-- Front small plant -->
-    <div class="grow-ans" style="--d:2.8s">
-      <div class="flower__g-front">
-        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--1"><div class="flower__g-front__leaf"></div></div>
-        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--2"><div class="flower__g-front__leaf"></div></div>
-        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--3"><div class="flower__g-front__leaf"></div></div>
-        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--4"><div class="flower__g-front__leaf"></div></div>
-        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--5"><div class="flower__g-front__leaf"></div></div>
-        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--6"><div class="flower__g-front__leaf"></div></div>
-        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--7"><div class="flower__g-front__leaf"></div></div>
-        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--8"><div class="flower__g-front__leaf"></div></div>
-        <div class="flower__g-front__line"></div>
-      </div>
-    </div>
-
-    <!-- Side leaf cluster -->
-    <div class="grow-ans" style="--d:3.2s">
-      <div class="flower__g-fr">
-        <div class="leaf"></div>
-        <div class="flower__g-fr__leaf flower__g-fr__leaf--1"></div>
-        <div class="flower__g-fr__leaf flower__g-fr__leaf--2"></div>
-        <div class="flower__g-fr__leaf flower__g-fr__leaf--3"></div>
-        <div class="flower__g-fr__leaf flower__g-fr__leaf--4"></div>
-        <div class="flower__g-fr__leaf flower__g-fr__leaf--5"></div>
-        <div class="flower__g-fr__leaf flower__g-fr__leaf--6"></div>
-        <div class="flower__g-fr__leaf flower__g-fr__leaf--7"></div>
-        <div class="flower__g-fr__leaf flower__g-fr__leaf--8"></div>
-      </div>
-    </div>
-
-    <!-- Grass blade clusters (long-g) — all 8 positions -->
-    <div class="long-g long-g--0">
-      <div class="grow-ans" style="--d:3.0s"><div class="leaf leaf--0"></div></div>
-      <div class="grow-ans" style="--d:2.2s"><div class="leaf leaf--1"></div></div>
-      <div class="grow-ans" style="--d:3.4s"><div class="leaf leaf--2"></div></div>
-      <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
-    </div>
-    <div class="long-g long-g--1">
-      <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--0"></div></div>
-      <div class="grow-ans" style="--d:3.8s"><div class="leaf leaf--1"></div></div>
-      <div class="grow-ans" style="--d:4.0s"><div class="leaf leaf--2"></div></div>
-      <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--3"></div></div>
-    </div>
-    <div class="long-g long-g--2">
-      <div class="grow-ans" style="--d:4.0s"><div class="leaf leaf--0"></div></div>
-      <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div>
-      <div class="grow-ans" style="--d:4.4s"><div class="leaf leaf--2"></div></div>
-      <div class="grow-ans" style="--d:4.6s"><div class="leaf leaf--3"></div></div>
-    </div>
-    <div class="long-g long-g--3">
-      <div class="grow-ans" style="--d:4.0s"><div class="leaf leaf--0"></div></div>
-      <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div>
-      <div class="grow-ans" style="--d:3.0s"><div class="leaf leaf--2"></div></div>
-      <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
-    </div>
-    <div class="long-g long-g--4">
-      <div class="grow-ans" style="--d:4.0s"><div class="leaf leaf--0"></div></div>
-      <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div>
-      <div class="grow-ans" style="--d:3.0s"><div class="leaf leaf--2"></div></div>
-      <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
-    </div>
-    <div class="long-g long-g--5">
-      <div class="grow-ans" style="--d:4.0s"><div class="leaf leaf--0"></div></div>
-      <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div>
-      <div class="grow-ans" style="--d:3.0s"><div class="leaf leaf--2"></div></div>
-      <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
-    </div>
-    <div class="long-g long-g--6">
-      <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--0"></div></div>
-      <div class="grow-ans" style="--d:4.4s"><div class="leaf leaf--1"></div></div>
-      <div class="grow-ans" style="--d:4.6s"><div class="leaf leaf--2"></div></div>
-      <div class="grow-ans" style="--d:4.8s"><div class="leaf leaf--3"></div></div>
-    </div>
-    <div class="long-g long-g--7">
-      <div class="grow-ans" style="--d:3.0s"><div class="leaf leaf--0"></div></div>
-      <div class="grow-ans" style="--d:3.2s"><div class="leaf leaf--1"></div></div>
-      <div class="grow-ans" style="--d:3.5s"><div class="leaf leaf--2"></div></div>
-      <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
-    </div>
-
+<!-- ================= HALAMAN TONTON ================= -->
+<section class="tonton" id="tonton" aria-hidden="true" aria-labelledby="tontonJudul">
+  <div class="tonton-bar">
+    <button type="button" class="tombol-balik" id="btnBalik">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Kembali
+    </button>
+    <a class="logo logo-kecil" href="#" aria-label="iniapaan bang, ke beranda"><span class="logo-a">iniapaan</span><span class="logo-b">bang</span></a>
   </div>
-  <div class="rumput rumput-depan" id="rumputDepan" aria-hidden="true"></div>
-
-  <button type="button" class="tombol-suara" id="btnSuara" aria-label="Bisukan musik">
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h4l5-4v13l-5-4H4z" fill="currentColor"/><path class="gelombang" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-  </button>
-
-  <div class="lembar" id="lembar" hidden role="dialog" aria-labelledby="lembarJudul">
-    <img src="../assets/img/profil.jpg" alt="" class="lembar-foto">
-    <h2 id="lembarJudul">Boleh jujur?</h2>
-    <p id="lembarTeks">Kalau ini bikin kamu senyum, walau dikit, kabarin aku ya.</p>
-    <a class="tombol tombol-oranye" id="btnWa" href="#" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-      Balas lewat WhatsApp
-    </a>
-    <button type="button" class="tombol tombol-garis" id="btnLihat">Lihat bunganya lagi</button>
+  <div class="tonton-tata">
+    <div class="tonton-utama">
+      <div class="layar" id="layar"></div>
+      <h1 class="tonton-judul" id="tontonJudul"></h1>
+      <div class="tonton-info">
+        <p class="tonton-stat" id="tontonStat"></p>
+        <div class="tonton-aksi">
+          <button type="button" class="pil" id="btnSuka" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M7 11v9H4v-9h3Zm2 9V10l4-7c1.4 0 2.3 1.1 2 2.4L14.4 9H19c1.2 0 2 1.1 1.8 2.2l-1.4 7A2.2 2.2 0 0 1 17.2 20H9Z" fill="currentColor"/></svg>
+            <span id="jumlahSuka">0</span><span class="sr">Suka</span>
+          </button>
+          <button type="button" class="pil" id="btnSalin">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M14 5l7 7-7 7v-4c-5 0-8.5 1.6-11 5 1-5 4-10 11-11V5Z" fill="currentColor"/></svg>
+            Bagikan
+          </button>
+        </div>
+      </div>
+      <div class="deskripsi" id="deskripsi"></div>
+      <section class="komentar" aria-labelledby="komentarJudul">
+        <h2 id="komentarJudul"><span id="jumlahKomentar">0</span> Komentar</h2>
+        <form class="tulis-komentar" id="formKomentar" autocomplete="off">
+          <span class="avatar avatar-kamu" aria-hidden="true">K</span>
+          <input type="text" id="inputKomentar" maxlength="140" placeholder="Tambahkan komentar…" aria-label="Tambahkan komentar">
+          <button type="submit" class="tombol tombol-oranye tombol-kecil">Kirim</button>
+        </form>
+        <ul class="daftar-komentar" id="daftarKomentar"></ul>
+      </section>
+    </div>
+    <aside class="selanjutnya" aria-labelledby="selanjutnyaJudul">
+      <h2 id="selanjutnyaJudul">Berikutnya</h2>
+      <div class="daftar-lanjut" id="daftarLanjut"></div>
+    </aside>
   </div>
 </section>
 
-<!-- suara -->
-<audio id="lagu" loop preload="auto"><source src="aset/lagu.m4a" type="audio/mp4"></audio>
-<audio id="suaraFaah" preload="auto">
-  <source src="aset/faah.mp3" type="audio/mpeg">
-  <source src="https://cdn.aceimg.com/FBb5HLzLV.mp3" type="audio/mpeg">
-</audio>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<noscript><p class="tanpa-js">Aktifkan JavaScript untuk membuka pesan ini.</p></noscript>
-<script src="js/dm.js"></script>
+<noscript><p class="tanpa-js">Aktifkan JavaScript untuk membuka situs ini.</p></noscript>
+
+<script src="js/data.js"></script>
+<script src="js/pemutar.js"></script>
+<script src="js/tonton.js"></script>
+<script src="js/beranda.js"></script>
+<script src="js/gerbang.js"></script>
 </body>
 </html>

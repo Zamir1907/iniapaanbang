@@ -57,13 +57,17 @@ Avatar di komentar memakai DiceBear (pustaka avatar open source, gambar ilustras
 ## Struktur
 
 ```
-index.html
-css/      dasar · gerbang · beranda · tonton
-js/       data · pemutar · tonton · beranda · gerbang
+index.html             halaman utama iniapaan bang
+css/                   dasar · gerbang · beranda · tonton
+js/                    data (SEMUA ISI) · pemutar · tonton · beranda · gerbang
 assets/
-  video/  intro + 3 video
-  img/    profil, poster video, thumbnail, favicon
-  audio/  (opsional) teman-begadang.mp3
+  video/               intro + 3 video
+  img/                 profil, poster video, thumbnail, favicon
+  audio/               (opsional) teman-begadang.mp3
+hbd/                   ucapan ulang tahun: isi nama & foto → tiup lilin → cerita
+jangan-dibuka/         DM dari mzacky19: Boleh / Gamau → taman bunga → WhatsApp
+functions/api/         penyimpan nama + foto untuk link ulang tahun (Cloudflare KV)
+PANDUAN.md             cara mengubah semua isi, langkah demi langkah
 ```
 
 ## Catatan
