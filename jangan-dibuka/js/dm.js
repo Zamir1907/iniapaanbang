@@ -7,7 +7,7 @@
   var NOMOR_WA = '6281818647631';
   var STIKER_1 = ['aset/stiker-1.png', 'https://cdn.aceimg.com/nfiR7ZhWm.png'];  // sebelum bertanya
   var STIKER_2 = ['aset/stiker-2.png', 'https://cdn.aceimg.com/EgaOBa2CH.png'];  // setelah dijawab "boleh"
-  var JEDA_LEMBAR = 14000;   // berapa lama bunga dilihat sebelum ajakan balas muncul (ms)
+  var JEDA_LEMBAR = 19500;   // berapa lama bunga dilihat sebelum ajakan balas muncul (ms)
 
   /* ================= NAMA DARI LINK ================= */
   var nama = (new URLSearchParams(location.search).get('nama') || '')
@@ -32,6 +32,13 @@
     { teks: 'FAAHHHHHH', besar: true, jeda: 300 },
     { teks: 'awokawok', jeda: 900 },
     { teks: 'yaudah, tinggal satu pilihan nih', jeda: 1200 }
+  ];
+  // tulisan di taman bunga, muncul bergantian. "lama" = berapa detik tampil
+  var TULISAN_TAMAN = [
+    { teks: 'Nggak seindah bunga asli, tapi aku bikinnya khusus buat kamu.', lama: 5.5 },
+    { teks: 'Bunga asli bisa layu.', lama: 3.5 },
+    { teks: 'Yang ini bakal tetap mekar, tiap kali kamu buka lagi.', lama: 4.5 },
+    { teks: nama ? 'Semoga kamu senyum, ' + nama + '.' : 'Semoga kamu senyum.', lama: 0 }
   ];
   var PESAN_WA = nama
     ? 'hai bang, aku ' + nama + ' dari iniapaanbang. bunganya lucu... aku senyum dikit :)'
@@ -226,6 +233,9 @@
 
   /* ================= 3. BOLEH ================= */
   btnBoleh.addEventListener('click', function () {
+    // lagu dimulai langsung di dalam sentuhan ini (tanpa suara dulu), karena browser di dalam
+    // Instagram hanya mengizinkan musik yang dimulai dari sentuhan. suaranya dinyalakan di taman.
+    try { lagu.muted = true; lagu.currentTime = 0; lagu.play().catch(function () {}); } catch (e) {}
     balasan.hidden = true;
     balasKamu('boleh');
     setTimeout(function () {
@@ -304,18 +314,119 @@
     tundaUkur = setTimeout(gambarSemuaRumput, 250);
   });
 
+  // ---------- suasana: bintang berkedip, cahaya lembut, kunang-kunang, kelopak & daun gugur, bunga kecil ----------
+  function acak(a, b) { return a + Math.random() * (b - a); }
+  function isiTitik(wadah, jumlah, atur) {
+    var el = $(wadah);
+    el.innerHTML = '';
+    for (var n = 0; n < jumlah; n++) {
+      var i = document.createElement('i');
+      atur(i, n);
+      el.appendChild(i);
+    }
+  }
+  function gambarSuasana() {
+    isiTitik('kedip', 6, function (i) {
+      i.style.left = acak(6, 94).toFixed(0) + '%';
+      i.style.top = acak(4, 40).toFixed(0) + '%';
+      i.style.setProperty('--d', acak(2.4, 4.5).toFixed(1) + 's');
+      i.style.setProperty('--t', (-acak(0, 4)).toFixed(1) + 's');
+    });
+    isiTitik('bokeh', 3, function (i) {
+      var u = acak(70, 110);
+      i.style.width = i.style.height = u.toFixed(0) + 'px';
+      i.style.left = acak(0, 85).toFixed(0) + '%';
+      i.style.top = acak(45, 85).toFixed(0) + '%';
+      i.style.setProperty('--x', acak(-40, 40).toFixed(0) + 'px');
+      i.style.setProperty('--d', acak(12, 18).toFixed(1) + 's');
+      i.style.setProperty('--t', acak(1, 10).toFixed(1) + 's');
+    });
+    isiTitik('kunang', 7, function (i) {
+      i.style.left = acak(10, 90).toFixed(0) + '%';
+      i.style.top = acak(40, 80).toFixed(0) + '%';
+      i.style.setProperty('--x', acak(-35, 35).toFixed(0) + 'px');
+      i.style.setProperty('--y', acak(-70, -20).toFixed(0) + 'px');
+      i.style.setProperty('--d', acak(6, 11).toFixed(1) + 's');
+      i.style.setProperty('--t', acak(3, 8).toFixed(1) + 's');
+    });
+    isiTitik('gugur', 8, function (i, n) {
+      if (n % 3 === 2) i.className = 'daun';
+      i.style.left = acak(0, 96).toFixed(0) + '%';
+      i.style.setProperty('--w', acak(7, 12).toFixed(0) + 'px');
+      i.style.setProperty('--s', acak(-40, 40).toFixed(0) + 'px');
+      i.style.setProperty('--d', acak(10, 16).toFixed(1) + 's');
+      i.style.setProperty('--t', (4 + n * 1.3 + acak(0, 1)).toFixed(1) + 's');
+    });
+    // bunga kecil di antara rumput (kelopak bulat, tengah oranye)
+    var bk = $('bungaKecil');
+    bk.innerHTML = '';
+    var posisi = [5, 14, 24, 33, 41, 61, 70, 80, 91];
+    posisi.forEach(function (x, n) {
+      var w = acak(13, 25), tg = acak(14, 60);
+      var warna = n % 3 === 0 ? '#ffe7c2' : (n % 3 === 1 ? '#ffc078' : '#fff3e0');
+      var el = document.createElement('div');
+      el.className = 'bk';
+      el.style.left = 'calc(' + x + '% - ' + (w / 2).toFixed(0) + 'px)';
+      el.style.bottom = acak(0, 7).toFixed(1) + 'vh';
+      el.style.setProperty('--w', w.toFixed(0) + 'px');
+      el.style.setProperty('--tg', tg.toFixed(0) + 'px');
+      el.style.setProperty('--t', (3 + n * .35).toFixed(2) + 's');
+      var kelopak = '';
+      for (var k = 0; k < 5; k++) {
+        var a = k * 72 * Math.PI / 180;
+        kelopak += '<ellipse cx="' + (20 + Math.sin(a) * 8).toFixed(1) + '" cy="' + (20 - Math.cos(a) * 8).toFixed(1) + '" rx="6.5" ry="8" transform="rotate(' + (k * 72) + ' ' + (20 + Math.sin(a) * 8).toFixed(1) + ' ' + (20 - Math.cos(a) * 8).toFixed(1) + ')" fill="' + warna + '"/>';
+      }
+      el.innerHTML = '<div style="--d:' + acak(3, 5).toFixed(1) + 's"><svg viewBox="0 0 40 ' + (40 + tg * 40 / w).toFixed(0) + '" preserveAspectRatio="xMidYMax meet">' +
+        '<path d="M20,' + (40 + tg * 40 / w).toFixed(0) + ' Q22,' + (30 + tg * 20 / w).toFixed(0) + ' 20,24" stroke="#3f8f4f" stroke-width="2.4" fill="none"/>' +
+        kelopak + '<circle cx="20" cy="20" r="5.5" fill="#fe9000"/><circle cx="18.5" cy="18.5" r="1.6" fill="#ffd9a0"/></svg></div>';
+      bk.appendChild(el);
+    });
+  }
+
+  // ---------- tulisan bergantian ----------
+  function jalankanTulisan() {
+    var isi = $('tamanIsi');
+    var n = 0;
+    isi.textContent = TULISAN_TAMAN[0].teks;
+    (function berikut() {
+      var sekarang = TULISAN_TAMAN[n];
+      if (!sekarang.lama || n >= TULISAN_TAMAN.length - 1) return;
+      setTimeout(function () {
+        isi.classList.add('ganti');
+        setTimeout(function () {
+          n++;
+          isi.textContent = TULISAN_TAMAN[n].teks;
+          isi.classList.remove('ganti');
+          berikut();
+        }, 700);
+      }, (sekarang.lama + (n === 0 ? 2.2 : 0)) * 1000);
+    })();
+  }
+
+  // ---------- lagu ----------
+  function nyalakanLagu() {
+    try { lagu.currentTime = 0; } catch (e) {}
+    lagu.muted = false;
+    lagu.volume = 1;
+    var p = lagu.play();
+    if (p && p.catch) p.catch(tawarkanPutar);
+    setTimeout(function () { if (lagu.paused) tawarkanPutar(); }, 1500);
+  }
+  function tawarkanPutar() { $('btnPutarLagu').hidden = false; }
+  $('btnPutarLagu').addEventListener('click', function () {
+    lagu.muted = false;
+    lagu.play().then(function () { $('btnPutarLagu').hidden = true; }).catch(function () {});
+  });
+
   function keTaman() {
     taman.hidden = false;
     gambarSemuaRumput();   // setelah taman tampil, supaya ukuran layarnya terbaca
+    gambarSuasana();
+    jalankanTulisan();
     requestAnimationFrame(function () { requestAnimationFrame(function () { taman.classList.add('muncul'); }); });
     dm.classList.add('pergi');
     setTimeout(function () { dm.hidden = true; }, 600);
-    lagu.volume = 1;
-    var p = lagu.play();
-    if (p && p.catch) p.catch(function () {
-      var sekali = function () { lagu.play().catch(function () {}); document.removeEventListener('pointerdown', sekali); };
-      document.addEventListener('pointerdown', sekali);
-    });
+    nyalakanLagu();
     setTimeout(tampilLembar, JEDA_LEMBAR);
   }
 

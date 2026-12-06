@@ -66,7 +66,14 @@
 <!-- ================= 3. TAMAN BUNGA ================= -->
 <section class="taman" id="taman" hidden aria-label="Bunga untuk kamu">
   <div class="night"></div>
-  <p class="taman-teks" id="tamanTeks">Nggak seindah bunga asli, tapi aku bikinnya khusus buat kamu.</p>
+  <div class="langit" aria-hidden="true">
+    <div class="bulan"></div>
+    <div class="kedip" id="kedip"></div>
+    <div class="bintang-jatuh"></div>
+    <div class="bintang-jatuh kedua"></div>
+  </div>
+  <div class="bokeh" id="bokeh" aria-hidden="true"></div>
+  <p class="taman-teks" id="tamanTeks" aria-live="polite"><span id="tamanIsi">Nggak seindah bunga asli, tapi aku bikinnya khusus buat kamu.</span></p>
   <div class="rumput rumput-belakang" id="rumputBelakang" aria-hidden="true"></div>
   <div class="flowers">
 
@@ -279,7 +286,14 @@
 
   </div>
   <div class="rumput rumput-depan" id="rumputDepan" aria-hidden="true"></div>
+  <div class="bunga-kecil" id="bungaKecil" aria-hidden="true"></div>
+  <div class="kunang" id="kunang" aria-hidden="true"></div>
+  <div class="gugur" id="gugur" aria-hidden="true"></div>
 
+  <button type="button" class="putar-lagu" id="btnPutarLagu" hidden>
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>
+    Putar lagu
+  </button>
   <button type="button" class="tombol-suara" id="btnSuara" aria-label="Bisukan musik">
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h4l5-4v13l-5-4H4z" fill="currentColor"/><path class="gelombang" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
   </button>
