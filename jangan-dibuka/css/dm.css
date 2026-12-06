@@ -136,7 +136,7 @@ a { color: inherit; text-decoration: none; }
 .pesan.kamu .gelembung { background: var(--oranye); color: #000; font-weight: 500; }
 .pesan.besar .gelembung { font-size: 22px; font-weight: 800; letter-spacing: -.3px; padding: 10px 16px 12px; }
 .pesan.stiker .gelembung { background: none; padding: 0; }
-.pesan.stiker img { width: 140px; height: auto; border-radius: 14px; }
+.pesan.stiker .gelembung img { width: 140px; height: auto; border-radius: 14px; }
 .dibaca { text-align: right; font-size: 11.5px; color: var(--teks-3); margin: 3px 4px 0 0; }
 
 .mengetik-gelembung { display: inline-flex; gap: 4px; padding: 13px 16px; }
@@ -265,13 +265,115 @@ a { color: inherit; text-decoration: none; }
 
 .tanpa-js { position: fixed; inset: 45% 0 auto; text-align: center; color: var(--teks-2); }
 
-/* layar tegak (HP): bunga dibesarkan, karena ukurannya ikut lebar layar */
-@media (max-aspect-ratio: 3/4) {
-  .taman .flowers { transform: scale(1.3); transform-origin: bottom center; }
+/* rumput baru: helai melengkung, tumbuh lalu bergoyang kena angin.
+   bagian rumput lama yang kaku dan gerombolan daun berbentuk "batu" disembunyikan */
+.rumput {
+  position: absolute; left: 0; bottom: 0;
+  width: 100%;
+  pointer-events: none;
+}
+.rumput svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; overflow: visible; }
+.rumput-belakang { height: 22vh; z-index: 1; opacity: 0; transition: opacity 1.4s ease 1s; }
+.taman.muncul .rumput-belakang { opacity: 1; }
+.rumput-depan { height: 15vh; z-index: 3; }
+
+/* rumput depan dibagi beberapa gerombol; yang bergerak gerombolnya (ringan, dikerjakan GPU) */
+.rumpun {
+  position: absolute; bottom: 0; height: 100%;
+  transform-origin: 50% 100%;
+  animation: rumpunTumbuh 1.4s cubic-bezier(.2,.8,.3,1) both;
+  animation-delay: var(--t, 0s);
+}
+.rumpun-goyang {
+  position: absolute; inset: 0;
+  transform-origin: 50% 100%;
+  animation: rumpunAngin var(--d, 4s) ease-in-out infinite alternate;
+  animation-delay: var(--g, 0s);
+  will-change: transform;
+}
+@keyframes rumpunTumbuh { from { transform: scaleY(0); } }
+@keyframes rumpunAngin {
+  from { transform: skewX(calc(var(--a, 3deg) * -1)); }
+  to   { transform: skewX(var(--a, 3deg)); }
+}
+
+/* ---------- bunga (gambar SVG ringan) ---------- */
+.kebun {
+  position: absolute;
+  left: 50%; bottom: 0;
+  width: min(92vw, 440px);
+  height: 64vh;
+  transform: translateX(-50%);
+  z-index: 2;
+  pointer-events: none;
+}
+.bunga {
+  position: absolute; bottom: 0;
+  width: 34%;
+  transform: translateX(-50%) scaleY(0);
+  transform-origin: 50% 100%;
+  animation: bungaTumbuh 2.2s cubic-bezier(.2,.8,.3,1) forwards;
+  animation-delay: var(--t, 0s);
+}
+.bunga-goyang {
+  position: absolute; inset: 0;
+  transform-origin: 50% 100%;
+  animation: bungaAngin var(--d, 5s) ease-in-out infinite alternate;
+  animation-delay: var(--g, 0s);
+  will-change: transform;
+}
+.bunga svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.bunga .kepala {
+  transform-box: fill-box;
+  transform-origin: 50% 70%;
+  transform: scale(0);
+  animation: bungaMekar 1.1s cubic-bezier(.2,1.3,.4,1) forwards;
+  animation-delay: var(--m, 2s);
+}
+.bunga .cahaya { opacity: 0; animation: cahayaNyala 2s ease forwards; animation-delay: var(--m, 2s); }
+@keyframes bungaTumbuh { to { transform: translateX(-50%) scaleY(1); } }
+@keyframes bungaAngin { from { transform: rotate(-2.2deg); } to { transform: rotate(2.2deg); } }
+@keyframes bungaMekar { to { transform: scale(1); } }
+@keyframes cahayaNyala { to { opacity: 1; } }
+
+/* kunang-kunang kecil */
+.kunang { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.kunang i {
+  position: absolute;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: #ffc36b;
+  box-shadow: 0 0 8px 2px rgba(254,144,0,.55);
+  opacity: 0;
+  animation: kunangTerbang var(--d, 7s) ease-in-out infinite;
+  animation-delay: var(--t, 0s);
+  will-change: transform, opacity;
+}
+@keyframes kunangTerbang {
+  0% { opacity: 0; transform: translate(0, 0); }
+  20% { opacity: .9; }
+  50% { transform: translate(var(--x, 20px), var(--y, -40px)); }
+  80% { opacity: .7; }
+  100% { opacity: 0; transform: translate(calc(var(--x, 20px) * -.5), calc(var(--y, -40px) * 2)); }
+}
+
+.putar-lagu {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top)); left: 50%;
+  z-index: 35;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--oranye); color: #000;
+  font-weight: 700; font-size: 14px;
+  transform: translateX(-50%);
+  animation: lembarNaik .4s var(--halus) both;
 }
 @media (min-width: 600px) {
   .dm { top: 3vh; bottom: 3vh; border: 1px solid #1f1f1f; border-radius: 22px; overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pesan, .notif, .lembar, .balasan { animation: none; }
+  .rumpun, .rumpun-goyang, .bunga-goyang, .kunang i { animation: none; }
+  .bunga { animation-duration: 1ms; }
+  .bunga .kepala, .bunga .cahaya { animation-duration: 1ms; }
 }

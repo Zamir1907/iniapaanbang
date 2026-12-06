@@ -226,6 +226,10 @@
 
   /* ================= 3. BOLEH ================= */
   btnBoleh.addEventListener('click', function () {
+    // lagu langsung diputar di dalam sentuhan ini (tanpa suara dulu), karena browser
+    // di dalam Instagram hanya mengizinkan musik yang dimulai langsung dari sentuhan.
+    // suaranya dinyalakan nanti saat taman bunga muncul.
+    try { lagu.muted = true; lagu.currentTime = 0; lagu.play().catch(function () {}); } catch (e) {}
     balasan.hidden = true;
     balasKamu('boleh');
     setTimeout(function () {
@@ -234,19 +238,166 @@
   });
 
   /* ================= 4. TAMAN BUNGA ================= */
+
+  // rumput: helai melengkung & meruncing.
+  // dibuat ringan untuk HP: rumput belakang diam, rumput depan dikelompokkan jadi beberapa
+  // gerombol yang bergoyang (satu animasi per gerombol, bukan per helai)
+  var NS = 'http://www.w3.org/2000/svg';
+
+  function helai(x, h, condong, w) {
+    var tx = x + condong, ty = 200 - h;
+    return 'M' + (x - w / 2).toFixed(1) + ',201' +
+      ' Q' + (x - w / 2 + condong * .15).toFixed(1) + ',' + (200 - h * .55).toFixed(1) + ' ' + tx.toFixed(1) + ',' + ty.toFixed(1) +
+      ' Q' + (x + w / 2 + condong * .3).toFixed(1) + ',' + (200 - h * .5).toFixed(1) + ' ' + (x + w / 2).toFixed(1) + ',201 Z';
+  }
+
+  function svgRumput(lebar, warna, isiPath) {
+    var id = 'g' + Math.random().toString(36).slice(2, 8);
+    return '<svg viewBox="0 0 ' + lebar.toFixed(0) + ' 200" preserveAspectRatio="none">' +
+      '<defs><linearGradient id="' + id + '" x1="0" y1="1" x2="0" y2="0">' +
+      '<stop offset="0" stop-color="' + warna[0] + '"/><stop offset=".55" stop-color="' + warna[1] + '"/><stop offset="1" stop-color="' + warna[2] + '"/>' +
+      '</linearGradient></defs><path fill="url(#' + id + ')" d="' + isiPath + '"/></svg>';
+  }
+
+  function gambarSemuaRumput() {
+    var bel = $('rumputBelakang'), dep = $('rumputDepan');
+
+    // --- belakang: satu gambar diam, helai jarang & tinggi ---
+    var rb = bel.getBoundingClientRect();
+    var Wb = Math.max(200, 200 * rb.width / Math.max(1, rb.height));
+    var nb = Math.round(16 * Wb / 400), d = '';
+    for (var i = 0; i < nb; i++) {
+      var x = (i + .2 + Math.random() * .6) / nb * Wb;
+      var h = 90 + Math.random() * 95;
+      d += helai(x, h, (Math.random() - .5) * 60, 4 + Math.random() * 3);
+    }
+    bel.innerHTML = svgRumput(Wb, ['#0a1f12', '#173f26', '#2c5e33'], d);
+
+    // --- depan: beberapa gerombol yang bergoyang ---
+    var rd = dep.getBoundingClientRect();
+    var Wd = Math.max(200, 200 * rd.width / Math.max(1, rd.height));
+    var jumlahGerombol = Math.max(5, Math.round(Wd / 90));
+    var lebarG = Wd / jumlahGerombol;
+    dep.innerHTML = '';
+    for (var g = 0; g < jumlahGerombol; g++) {
+      var helaiPerG = 4 + Math.floor(Math.random() * 3);
+      var dg = '';
+      for (var k = 0; k < helaiPerG; k++) {
+        var xg = lebarG * (.1 + .8 * (k + Math.random() * .7) / helaiPerG);
+        dg += helai(xg, 70 + Math.random() * 110, (Math.random() - .5) * 46, 4 + Math.random() * 3.5);
+      }
+      var luar = document.createElement('div');
+      luar.className = 'rumpun';
+      luar.style.left = (g * lebarG / Wd * 100).toFixed(2) + '%';
+      luar.style.width = (lebarG / Wd * 100).toFixed(2) + '%';
+      luar.style.setProperty('--t', (1 + Math.random() * 1.4).toFixed(2) + 's');
+      var dalam = document.createElement('div');
+      dalam.className = 'rumpun-goyang';
+      dalam.style.setProperty('--d', (3 + Math.random() * 2.5).toFixed(2) + 's');
+      dalam.style.setProperty('--g', (-Math.random() * 4).toFixed(2) + 's');
+      dalam.style.setProperty('--a', (2 + Math.random() * 3).toFixed(1) + 'deg');
+      dalam.innerHTML = svgRumput(lebarG, ['#14401f', '#2e8b57', '#8bc34a'], dg);
+      luar.appendChild(dalam);
+      dep.appendChild(luar);
+    }
+  }
+  var tundaUkur;
+  window.addEventListener('resize', function () {
+    if (taman.hidden) return;
+    clearTimeout(tundaUkur);
+    tundaUkur = setTimeout(gambarSemuaRumput, 250);
+  });
+
+  // tiga bunga: batang melengkung + dua daun + kepala bunga oranye.
+  // satu SVG per bunga; yang bergoyang pembungkusnya (ringan untuk HP)
+  var BUNGA = [
+    { x: 30, tinggi: 74, condong: -12, t: 0.4, g: -1.2, d: 5.2 },
+    { x: 52, tinggi: 96, condong: 3, t: 0.1, g: -3.1, d: 6.0 },
+    { x: 72, tinggi: 82, condong: 13, t: 0.7, g: -0.4, d: 4.6 }
+  ];
+  function gambarBunga() {
+    var kebun = $('kebun');
+    kebun.innerHTML = '';
+    BUNGA.forEach(function (b, n) {
+      var hx = 60 + b.condong, hy = 70;
+      var id = 'b' + n;
+      var daunKiri = 'M60,' + 300 + ' q-26,-30 -46,-22 q16,26 46,22 z';
+      var daunKanan = 'M' + (60 + b.condong * .4).toFixed(1) + ',210 q28,-28 46,-16 q-18,24 -46,16 z';
+      var svg =
+        '<svg viewBox="0 0 120 420" preserveAspectRatio="xMidYMax meet">' +
+        '<defs>' +
+          '<radialGradient id="' + id + 'c"><stop offset="0" stop-color="#fe9000" stop-opacity=".45"/><stop offset="1" stop-color="#fe9000" stop-opacity="0"/></radialGradient>' +
+          '<linearGradient id="' + id + 'p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6c4"/><stop offset=".7" stop-color="#ffb04a"/><stop offset="1" stop-color="#e07f00"/></linearGradient>' +
+          '<linearGradient id="' + id + 'd" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1d5c3a"/><stop offset="1" stop-color="#4caf6a"/></linearGradient>' +
+        '</defs>' +
+        '<circle class="cahaya" cx="' + hx + '" cy="' + hy + '" r="58" fill="url(#' + id + 'c)"/>' +
+        '<path d="M60,422 C60,330 ' + (60 + b.condong * .35).toFixed(1) + ',220 ' + hx + ',' + (hy + 14) + '" fill="none" stroke="#2e8b57" stroke-width="5" stroke-linecap="round"/>' +
+        '<path d="' + daunKiri + '" fill="url(#' + id + 'd)"/>' +
+        '<path d="' + daunKanan + '" fill="url(#' + id + 'd)"/>' +
+        '<g class="kepala">' +
+          '<ellipse cx="' + (hx - 19) + '" cy="' + (hy - 2) + '" rx="22" ry="11" transform="rotate(-28 ' + (hx - 19) + ' ' + (hy - 2) + ')" fill="url(#' + id + 'p)"/>' +
+          '<ellipse cx="' + (hx + 19) + '" cy="' + (hy - 2) + '" rx="22" ry="11" transform="rotate(28 ' + (hx + 19) + ' ' + (hy - 2) + ')" fill="url(#' + id + 'p)"/>' +
+          '<ellipse cx="' + hx + '" cy="' + (hy - 13) + '" rx="15" ry="20" fill="url(#' + id + 'p)"/>' +
+          '<ellipse cx="' + hx + '" cy="' + (hy + 4) + '" rx="17" ry="6.5" fill="#fff3dc"/>' +
+          '<ellipse cx="' + hx + '" cy="' + (hy + 3) + '" rx="10" ry="3.6" fill="#ffd166"/>' +
+          '<path d="M' + (hx - 18) + ',' + (hy + 5) + ' Q' + hx + ',' + (hy + 20) + ' ' + (hx + 18) + ',' + (hy + 5) + ' Q' + hx + ',' + (hy + 11) + ' ' + (hx - 18) + ',' + (hy + 5) + ' z" fill="#ffa53a"/>' +
+          '<circle cx="' + (hx - 7) + '" cy="' + (hy - 18) + '" r="1.6" fill="#fff" opacity=".7"/>' +
+          '<circle cx="' + (hx + 5) + '" cy="' + (hy - 22) + '" r="1.2" fill="#fff" opacity=".6"/>' +
+        '</g></svg>';
+      var luar = document.createElement('div');
+      luar.className = 'bunga';
+      luar.style.left = b.x + '%';
+      luar.style.height = b.tinggi + '%';
+      luar.style.setProperty('--t', b.t + 's');
+      var dalam = document.createElement('div');
+      dalam.className = 'bunga-goyang';
+      dalam.style.setProperty('--d', b.d + 's');
+      dalam.style.setProperty('--g', b.g + 's');
+      dalam.innerHTML = svg;
+      dalam.querySelector('.kepala').style.setProperty('--m', (b.t + 1.9).toFixed(1) + 's');
+      dalam.querySelector('.cahaya').style.setProperty('--m', (b.t + 2.2).toFixed(1) + 's');
+      luar.appendChild(dalam);
+      kebun.appendChild(luar);
+    });
+    var kunang = $('kunang');
+    kunang.innerHTML = '';
+    for (var k = 0; k < 7; k++) {
+      var i = document.createElement('i');
+      i.style.left = (12 + Math.random() * 76).toFixed(0) + '%';
+      i.style.top = (38 + Math.random() * 40).toFixed(0) + '%';
+      i.style.setProperty('--x', ((Math.random() - .5) * 70).toFixed(0) + 'px');
+      i.style.setProperty('--y', (-20 - Math.random() * 50).toFixed(0) + 'px');
+      i.style.setProperty('--d', (6 + Math.random() * 5).toFixed(1) + 's');
+      i.style.setProperty('--t', (3 + Math.random() * 5).toFixed(1) + 's');
+      kunang.appendChild(i);
+    }
+  }
+
   function keTaman() {
     taman.hidden = false;
+    gambarSemuaRumput();   // setelah taman tampil, supaya ukuran layarnya terbaca
+    gambarBunga();
     requestAnimationFrame(function () { requestAnimationFrame(function () { taman.classList.add('muncul'); }); });
     dm.classList.add('pergi');
     setTimeout(function () { dm.hidden = true; }, 600);
-    lagu.volume = 1;
-    var p = lagu.play();
-    if (p && p.catch) p.catch(function () {
-      var sekali = function () { lagu.play().catch(function () {}); document.removeEventListener('pointerdown', sekali); };
-      document.addEventListener('pointerdown', sekali);
-    });
+    nyalakanLagu();
     setTimeout(tampilLembar, JEDA_LEMBAR);
   }
+
+  function nyalakanLagu() {
+    try { lagu.currentTime = 0; } catch (e) {}
+    lagu.muted = false;
+    lagu.volume = 1;
+    var p = lagu.play();
+    if (p && p.catch) p.catch(tawarkanPutar);
+    // kalau setelah sebentar lagu masih diam, tampilkan tombol putar
+    setTimeout(function () { if (lagu.paused) tawarkanPutar(); }, 1500);
+  }
+  function tawarkanPutar() { $('btnPutarLagu').hidden = false; }
+  $('btnPutarLagu').addEventListener('click', function () {
+    lagu.muted = false;
+    lagu.play().then(function () { $('btnPutarLagu').hidden = true; }).catch(function () {});
+  });
 
   function tampilLembar() {
     if (nama) $('lembarJudul').textContent = 'Boleh jujur, ' + nama + '?';
