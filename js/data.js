@@ -23,11 +23,11 @@ IAB.konten = [
     waktu: '2 hari yang lalu',
     suka: '1,4 jt',
     tujuan: 'bG10aC54ZWRuaS9kYmg=',   // hbd/index.html di repo ini
-    catatanLayar: 'Tiup lilinnya dulu. Halaman ucapan dibuka di tab baru.',
+    catatanLayar: 'Ada kejutan kecil di dalam.',
     deskripsi: [
       'Ada satu halaman kecil yang saya siapkan khusus untuk hari ulang tahun. Isinya bukan sesuatu yang mewah, cuma ucapan yang ditulis pelan-pelan supaya nggak terasa seperti template yang di-copy dari grup keluarga.',
       'Ulang tahun sering lewat begitu saja. Notifikasi ramai sebentar, lalu hari kembali biasa. Padahal hari itu pantas dipakai untuk berhenti sebentar, melihat ke belakang, dan menghargai diri sendiri yang sudah bertahan sejauh ini. Bertambah umur bukan cuma soal angka, tapi soal hal-hal yang berhasil kamu lewati tanpa banyak orang tahu.',
-      'Sebelum mulai, kamu bisa menulis nama dan memilih foto sendiri. Fotonya muncul di bagian akhir. Kalau dilewati, yang muncul nasi goreng. Foto hanya dipakai di perangkatmu dan tidak diunggah ke mana pun.',
+      'Sebelum mulai, kamu bisa menulis nama dan memilih foto sendiri. Namamu muncul di sapaan pembuka, dan fotomu muncul di bagian akhir.',
       'Setelah itu, tiup lilinnya. Bisa dengan tap, usap, atau benar-benar meniup ke mikrofon HP.',
       'Kalau hari ini bukan ulang tahunmu, simpan dulu halamannya. Di bagian akhir ada tombol untuk membuat link dengan nama temanmu, jadi sapaannya langsung menyebut nama dia.',
       'Satu saran: buka saat kamu punya waktu luang, baca sampai habis, dan jangan buru-buru menutupnya.'
@@ -55,7 +55,7 @@ IAB.konten = [
     waktu: '5 hari yang lalu',
     suka: '2,1 jt',
     tujuan: 'dmVkLnNlZ2FwLmJ1aHhhWi8vOnNwdHRo',
-    catatanLayar: 'Isinya dibuka di tab baru. Keputusannya di tangan kamu.',
+    catatanLayar: 'Keputusannya di tangan kamu.',
     deskripsi: [
       'Judulnya memang sengaja dibuat begitu. Larangan kecil sering kali justru jadi alasan terbesar orang untuk mencoba.',
       'Dalam psikologi, gejala ini disebut reaktansi. Saat merasa kebebasan memilih sedang dibatasi, kita cenderung ingin membuktikan bahwa kita tetap bisa memilih. Karena itu tulisan "jangan dibuka" hampir selalu berakhir dibuka. Bagus juga diingat saat melihat iklan atau promo yang bilang "terbatas" dan "hanya hari ini": rasa penasaran yang muncul itu sering kali memang sudah diatur.',

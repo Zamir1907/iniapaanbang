@@ -7,8 +7,8 @@
   /* ================= PENGATURAN ================= */
   var JUMLAH_LILIN = 5;
   var FOTO_DEFAULT = 'img/nasi-goreng.jpg';
-  var SAPAAN_DENGAN_NAMA = 'Namamu unik ya, sama seperti dirimu.';
-  var SAPAAN_TANPA_NAMA = 'Hari ini harimu. Nikmati pelan-pelan.';
+  var SAPAAN_DENGAN_NAMA = 'Namamu unik, sama seperti dirimu. Dan hari ini, semesta sedang merayakannya.';
+  var SAPAAN_TANPA_NAMA = 'Ada satu hari dalam setahun yang diam-diam jadi milikmu. Hari ini salah satunya.';
 
   /* ================= ELEMEN ================= */
   var $ = function (id) { return document.getElementById(id); };
@@ -95,7 +95,7 @@
     inputFoto.value = '';
     pratinjau.src = FOTO_DEFAULT;
     hapusFoto.hidden = true;
-    catatanFoto.textContent = 'Kalau kosong, yang muncul nasi goreng.';
+    catatanFoto.textContent = 'Kalau dilewati, pakai foto default.';
   });
 
   // "membuka kunci" audio di dalam klik, supaya musik boleh diputar nanti setelah lilin padam (penting di iPhone)
@@ -182,14 +182,13 @@
   var mic = null;
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
     btnMic.hidden = true;
-    lilinCatatan.hidden = true;
   }
 
   btnMic.addEventListener('click', function () {
     if (mic) { hentikanMic(); return; }
     navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } })
       .then(mulaiMic)
-      .catch(function () { toast('Mikrofon tidak bisa dipakai. Tap lilinnya aja ya.'); });
+      .catch(function () { toast('Mikrofon tidak tersedia. Tap lilinnya saja.'); });
   });
 
   function mulaiMic(stream) {
@@ -280,18 +279,36 @@
     btnSuara.setAttribute('aria-label', musik.muted ? 'Nyalakan musik' : 'Bisukan musik');
   });
 
-  function pecahHuruf(el) {
+  // pecah teks jadi huruf per huruf untuk animasi.
+  // kunciSpasi = true dipakai untuk judul pendek (HAPPY BIRTHDAY) yang hurufnya inline-block;
+  // paragraf biasa tetap memakai spasi normal supaya bisa turun baris dan tidak keluar kotak.
+  function pecahHuruf(el, kunciSpasi) {
     if (!el || el.dataset.dipecah) return;
-    // spasi diganti spasi-tak-putus supaya tidak hilang saat tiap huruf jadi inline-block
-    el.innerHTML = el.textContent.split('').map(function (c) {
-      return '<span>' + (c === ' ' ? '&nbsp;' : c.replace('&', '&amp;').replace('<', '&lt;')) + '</span>';
+    el.innerHTML = el.textContent.trim().split('').map(function (c) {
+      if (c === ' ') return kunciSpasi ? '<span>&nbsp;</span>' : ' ';
+      return '<span>' + c.replace('&', '&amp;').replace('<', '&lt;') + '</span>';
     }).join('');
     el.dataset.dipecah = '1';
   }
 
+  // cegah satu kata tertinggal sendirian di baris terakhir:
+  // dua kata terakhir tiap baris teks digabung dengan spasi-tak-putus
+  function rapikanBaris() {
+    var sasaran = document.querySelectorAll('.two, .three p, .five p, .wish h5, .dialog-kotak p');
+    sasaran.forEach(function (el) {
+      var teks = [];
+      var jalan = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      while (jalan.nextNode()) teks.push(jalan.currentNode);
+      teks.forEach(function (t) {
+        t.nodeValue = t.nodeValue.replace(/ ([^ \n]+)(\s*)$/, '\u00a0$1$2');
+      });
+    });
+  }
+
   function buatTimeline() {
-    pecahHuruf(document.querySelector('.hbd-chatbox'));
-    pecahHuruf(document.querySelector('.wish-hbd'));
+    pecahHuruf(document.querySelector('.hbd-chatbox'), false);
+    pecahHuruf(document.querySelector('.wish-hbd'), true);
+    rapikanBaris();
 
     var masuk = { opacity: 0, x: -40, rotation: -3, ease: Power3.easeOut };
     var keluar = { opacity: 0, x: 40, rotation: 2, ease: Power2.easeIn };
@@ -328,7 +345,7 @@
       .staggerFromTo('.wish-hbd span', 0.7, { scale: 1.4, rotationY: 150 }, { scale: 1, rotationY: 0, color: '#fe9000', ease: Expo.easeOut }, 0.08, 'pesta')
       .from('.wish h5', 0.6, { opacity: 0, y: 12, ease: Power2.easeOut }, 'pesta')
       .set('.eight svg', { visibility: 'visible' })
-      .staggerFromTo('.eight svg', 1.5, { opacity: 1, scale: 1, immediateRender: false }, { opacity: 0, scale: 35, repeat: 1, repeatDelay: 1.9, ease: Power2.easeOut }, 0.3);
+      .staggerFromTo('.eight svg', 1.5, { opacity: 1, scale: 1, immediateRender: false }, { opacity: 0, scale: 35, ease: Power2.easeOut }, 0.3);
   }
 
   function selesai() { akhir.hidden = false; }
@@ -364,32 +381,24 @@
   $('btnBuatLink').addEventListener('click', function () {
     var wadah = document.createElement('div');
     var p = document.createElement('p');
-    p.textContent = 'Tulis nama teman yang lagi ulang tahun. Namanya langsung muncul waktu dia buka link ini.';
+    p.textContent = 'Tulis nama teman yang sedang ulang tahun. Namanya akan muncul di sapaan pembuka.';
     var input = document.createElement('input');
     input.type = 'text';
     input.maxLength = 24;
     input.placeholder = 'Nama teman';
-    var hasil = document.createElement('div');
-    hasil.className = 'hasil-link';
     function buatLink() {
       var n = input.value.trim().replace(/\s+/g, ' ');
-      var u = location.origin + location.pathname + (n ? '?untuk=' + encodeURIComponent(n) : '');
-      hasil.textContent = u;
-      return u;
+      return location.origin + location.pathname + (n ? '?untuk=' + encodeURIComponent(n) : '');
     }
-    input.addEventListener('input', buatLink);
-    var catatan = document.createElement('p');
-    catatan.style.cssText = 'margin-top:8px;font-size:12px;color:#6f6f6f';
-    catatan.textContent = 'Foto tidak ikut terkirim. Temanmu bisa pilih fotonya sendiri.';
-    wadah.appendChild(p); wadah.appendChild(input); wadah.appendChild(hasil); wadah.appendChild(catatan);
-    buatLink();
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') $('dialogTombol').lastChild.click(); });
+    wadah.appendChild(p); wadah.appendChild(input);
     dialog('Bikin link buat teman', wadah, [
       { teks: 'Tutup' },
       { teks: navigator.share ? 'Bagikan' : 'Salin link', utama: true, aksi: function () {
         var u = buatLink();
         if (navigator.share) { navigator.share({ title: 'Selamat ulang tahun', url: u }).catch(function () {}); return; }
-        if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { toast('Link disalin'); }, function () { toast('Salin manual linknya ya'); });
-        else toast('Salin manual linknya ya');
+        if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { toast('Link disalin. Tinggal tempel di chat.'); }, function () { toast('Link gagal disalin. Coba lagi.'); });
+        else toast('Link gagal disalin. Coba lagi.');
       } }
     ]);
   });

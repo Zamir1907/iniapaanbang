@@ -192,7 +192,7 @@ input { -webkit-user-select: text; user-select: text; }
 
 .one { font-size: clamp(2.4rem, 8vw, 4.4rem); font-weight: 800; letter-spacing: -1.5px; padding: 0 16px; line-height: 1.1; }
 .one #name { color: var(--oranye); }
-.two { margin-top: 10px; font-size: clamp(1rem, 4vw, 1.25rem); font-weight: 400; color: var(--teks-2); padding: 0 16px; letter-spacing: 0; }
+.two { max-width: 30em; margin: 12px auto 0; font-size: clamp(1rem, 4vw, 1.25rem); font-weight: 400; line-height: 1.5; color: var(--teks-2); padding: 0 20px; letter-spacing: 0; }
 .three { font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 800; letter-spacing: -1px; }
 .three p { display: inline-block; background: var(--oranye); color: #000; padding: 4px 16px 8px; border-radius: 10px; }
 
@@ -206,7 +206,7 @@ input { -webkit-user-select: text; user-select: text; }
   border: 1px solid var(--garis);
   box-shadow: 0 20px 50px rgba(0,0,0,.5);
 }
-.text-box p { text-align: left; font-size: clamp(.95rem, 3.5vw, 1.05rem); line-height: 1.6; }
+.text-box p { text-align: left; font-size: clamp(.95rem, 3.5vw, 1.05rem); line-height: 1.6; overflow-wrap: break-word; }
 .text-box span { visibility: hidden; }
 .text-box .fake-btn {
   position: absolute; right: 6px; bottom: -54px;
@@ -329,3 +329,9 @@ input { -webkit-user-select: text; user-select: text; }
   .api { animation: none; }
   .kartu-siap, .akhir { animation: none; }
 }
+
+/* baris teks seimbang: tidak ada satu kata yang tertinggal sendirian */
+.two, .three p, .five p, .wish h5, .wish-hbd, .kartu-siap h1, .siap-sub, .isian-catatan, .lilin-judul, .lilin-sub, .lilin-catatan, #dialogIsi p { text-wrap: balance; }
+.text-box p { text-wrap: pretty; }
+.wish h5 { max-width: 26em; margin-left: auto; margin-right: auto; }
+.five p { max-width: 22em; margin: 0 auto; }
